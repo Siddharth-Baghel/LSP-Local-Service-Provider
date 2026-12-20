@@ -1,8 +1,11 @@
 import { Link, Outlet } from 'react-router-dom';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
 import { CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export function AuthLayout() {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-white">
       {/* Left architectural brand panel */}
@@ -24,16 +27,16 @@ export function AuthLayout() {
 
         <div className="relative z-10 space-y-6 my-12">
           <h2 className="text-3xl font-bold tracking-tight leading-tight text-balance">
-            Built for trusted work across your neighborhood.
+            {t('auth.brandPitchTitle')}
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-            Discover independent creatives, engineers, educators, personal coaches, skilled tradespeople, and event professionals—all in one place.
+            {t('auth.brandPitchDesc')}
           </p>
           <ul className="space-y-3 text-sm text-slate-200 pt-2">
             {[
-              'Direct enquiries and fixed-slot service bookings',
-              'Transparent INR pricing and verified credentials',
-              'Separate customer and professional workspaces',
+              t('home.why1Title'),
+              t('home.why2Title'),
+              t('home.why4Title'),
             ].map((point) => (
               <li key={point} className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#14B8A6] shrink-0 mt-0.5" />
@@ -44,19 +47,24 @@ export function AuthLayout() {
         </div>
 
         <p className="relative z-10 text-xs text-slate-400">
-          Bhopal Launch · MP Nagar, Arera Colony, Shahpura & beyond
+          {t('footer.serving')}
         </p>
       </div>
 
       {/* Right form viewport */}
       <div className="lg:col-span-7 flex flex-col min-h-screen bg-[#F8F9FB]">
-        <div className="p-5 lg:hidden flex items-center justify-between bg-white border-b border-[#E4E7EC]">
-          <Link to="/">
-            <BrandLogo />
-          </Link>
-          <Link to="/explore" className="text-xs font-medium text-[#1A2250]">
-            Explore
-          </Link>
+        <div className="p-4 sm:px-8 flex items-center justify-between bg-white lg:bg-transparent border-b lg:border-b-0 border-[#E4E7EC]">
+          <div className="lg:hidden">
+            <Link to="/">
+              <BrandLogo />
+            </Link>
+          </div>
+          <div className="ml-auto flex items-center gap-3">
+            <Link to="/explore" className="text-xs font-medium text-[#1A2250] hover:underline">
+              {t('common.explore')}
+            </Link>
+            <LanguageSwitcher />
+          </div>
         </div>
 
         <div className="flex-1 flex items-center justify-center p-5 sm:p-8 lg:p-12">

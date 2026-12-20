@@ -39,7 +39,7 @@ export function BrandLogo({ inverted = false, size = 'md', showTagline = false }
             inverted ? 'text-white' : 'text-[#0F172A]'
           }`}
         >
-          Skillora
+          LSP
         </span>
         {showTagline && (
           <span
@@ -47,7 +47,7 @@ export function BrandLogo({ inverted = false, size = 'md', showTagline = false }
               inverted ? 'text-slate-300' : 'text-[#64748B]'
             }`}
           >
-            Local Talent. Real Connections.
+            Local Service Provider
           </span>
         )}
       </span>

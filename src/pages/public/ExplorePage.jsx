@@ -12,6 +12,7 @@ import {
 import { CATEGORIES, getCategoryById } from '../../data/categories';
 import { AREA_NAMES } from '../../data/locations';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useDebounce } from '../../hooks/useDebounce';
 import { ProfessionalCard } from '../../components/cards/ProfessionalCard';
 import { BhopalMapPanel } from '../../components/cards/BhopalMapPanel';
@@ -21,6 +22,7 @@ import { BookingModal } from '../../components/forms/BookingModal';
 
 export function ExplorePage() {
   const { professionals, setSelectedLocation } = useMarketplace();
+  const { t, localizeCategory } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [query, setQuery] = useState(searchParams.get('q') || '');
@@ -134,7 +136,7 @@ export function ExplorePage() {
   const filterPanelContent = (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-[#0F172A]">Filters</h2>
+        <h2 className="text-sm font-semibold text-[#0F172A]">{t('explore.filters')}</h2>
         {activeFilterCount > 0 && (
           <button
             type="button"
@@ -142,14 +144,14 @@ export function ExplorePage() {
             className="inline-flex items-center gap-1 text-xs font-medium text-[#1A2250] hover:underline"
           >
             <RotateCcw className="w-3 h-3" />
-            Reset
+            {t('common.reset')}
           </button>
         )}
       </div>
 
       {/* Category */}
       <div className="space-y-2">
-        <label className="text-xs font-semibold text-[#475569]">Category</label>
+        <label className="text-xs font-semibold text-[#475569]">{t('explore.category')}</label>
         <div className="space-y-1">
           <button
             type="button"
@@ -160,7 +162,7 @@ export function ExplorePage() {
                 : 'text-[#475569] hover:bg-[#F2F4F7]'
             }`}
           >
-            All Categories
+            {t('explore.allCategories')}
           </button>
           {CATEGORIES.map((cat) => (
             <button
@@ -173,7 +175,7 @@ export function ExplorePage() {
                   : 'text-[#475569] hover:bg-[#F2F4F7]'
               }`}
             >
-              {cat.name}
+              {localizeCategory(cat).name}
             </button>
           ))}
         </div>
@@ -183,7 +185,7 @@ export function ExplorePage() {
       {activeCatObj && (
         <div className="space-y-2">
           <label htmlFor="flt-sub" className="text-xs font-semibold text-[#475569]">
-            Specialty
+            {t('explore.specialty')}
           </label>
           <select
             id="flt-sub"
@@ -191,7 +193,9 @@ export function ExplorePage() {
             onChange={(e) => setSubcategory(e.target.value)}
             className="w-full px-3 py-2 text-xs bg-white border border-[#D0D5DD] rounded-lg text-[#0F172A]"
           >
-            <option value="all">All in {activeCatObj.shortName}</option>
+            <option value="all">
+              {t('common.all')} · {localizeCategory(activeCatObj).shortName}
+            </option>
             {activeCatObj.subcategories.map((sub) => (
               <option key={sub} value={sub}>
                 {sub}
@@ -204,7 +208,7 @@ export function ExplorePage() {
       {/* Bhopal Area */}
       <div className="space-y-2">
         <label htmlFor="flt-area" className="text-xs font-semibold text-[#475569]">
-          Bhopal Locality
+          {t('explore.locality')}
         </label>
         <select
           id="flt-area"
@@ -212,7 +216,7 @@ export function ExplorePage() {
           onChange={(e) => handleAreaChange(e.target.value)}
           className="w-full px-3 py-2 text-xs bg-white border border-[#D0D5DD] rounded-lg text-[#0F172A]"
         >
-          <option value="All Bhopal">All Bhopal</option>
+          <option value="All Bhopal">{t('common.allBhopal')}</option>
           {AREA_NAMES.map((name) => (
             <option key={name} value={name}>
               {name}
@@ -223,7 +227,7 @@ export function ExplorePage() {
 
       {/* Min Rating */}
       <div className="space-y-2">
-        <label className="text-xs font-semibold text-[#475569]">Minimum Rating</label>
+        <label className="text-xs font-semibold text-[#475569]">{t('explore.minRating')}</label>
         <div className="grid grid-cols-4 gap-1.5">
           {[0, 4.0, 4.5, 4.8].map((val) => (
             <button
@@ -236,7 +240,7 @@ export function ExplorePage() {
                   : 'bg-white text-[#475569] border-[#D0D5DD] hover:border-[#1A2250]'
               }`}
             >
-              {val === 0 ? 'Any' : `${val}+`}
+              {val === 0 ? t('explore.any') : `${val}+`}
             </button>
           ))}
         </div>
@@ -246,7 +250,7 @@ export function ExplorePage() {
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs">
           <label htmlFor="flt-price" className="font-semibold text-[#475569]">
-            Max Starting Price
+            {t('explore.maxPrice')}
           </label>
           <span className="font-medium text-[#0F172A] tabular-nums">
             ₹{maxPrice.toLocaleString('en-IN')}
@@ -267,7 +271,7 @@ export function ExplorePage() {
       {/* Experience */}
       <div className="space-y-2">
         <label htmlFor="flt-exp" className="text-xs font-semibold text-[#475569]">
-          Experience
+          {t('explore.experience')}
         </label>
         <select
           id="flt-exp"
@@ -275,11 +279,11 @@ export function ExplorePage() {
           onChange={(e) => setMinExp(Number(e.target.value))}
           className="w-full px-3 py-2 text-xs bg-white border border-[#D0D5DD] rounded-lg text-[#0F172A]"
         >
-          <option value={0}>Any experience</option>
-          <option value={3}>3+ years</option>
-          <option value={5}>5+ years</option>
-          <option value={8}>8+ years</option>
-          <option value={10}>10+ years</option>
+          <option value={0}>{t('explore.anyExp')}</option>
+          <option value={3}>3+ yrs</option>
+          <option value={5}>5+ yrs</option>
+          <option value={8}>8+ yrs</option>
+          <option value={10}>10+ yrs</option>
         </select>
       </div>
 
@@ -291,7 +295,7 @@ export function ExplorePage() {
           onChange={(e) => setAvailableOnly(e.target.checked)}
           className="w-4 h-4 rounded border-[#D0D5DD] accent-[#1A2250]"
         />
-        <span>Available now only</span>
+        <span>{t('explore.availableOnly')}</span>
       </label>
     </div>
   );
@@ -302,10 +306,10 @@ export function ExplorePage() {
       <div className="mb-8 space-y-5">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-            Explore Professionals
+            {t('explore.title')}
           </h1>
           <p className="text-sm text-[#64748B] mt-1">
-            Compare verified talent across Bhopal, Madhya Pradesh by specialty, price, locality, and availability.
+            {t('explore.subtitle')}
           </p>
         </div>
 
@@ -316,7 +320,7 @@ export function ExplorePage() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by profession, name, or skill (e.g., React, electrician, bridal)"
+              placeholder={t('explore.searchPlaceholder')}
               className="w-full text-sm bg-transparent text-[#0F172A] placeholder:text-[#94A3B8] outline-none"
             />
             {query && (
@@ -339,7 +343,7 @@ export function ExplorePage() {
               aria-label="Filter by locality"
               className="w-full text-sm bg-transparent text-[#0F172A] outline-none"
             >
-              <option value="All Bhopal">All Bhopal</option>
+              <option value="All Bhopal">{t('common.allBhopal')}</option>
               {AREA_NAMES.map((name) => (
                 <option key={name} value={name}>
                   {name}
@@ -354,7 +358,7 @@ export function ExplorePage() {
             className="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#0F172A] bg-[#F2F4F7] rounded-xl"
           >
             <SlidersHorizontal className="w-4 h-4" />
-            Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+            {t('explore.filters')}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
           </button>
         </div>
       </div>
@@ -369,15 +373,16 @@ export function ExplorePage() {
           {/* Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-[#475569] tabular-nums">
-              Showing <span className="font-semibold text-[#0F172A]">{filteredPros.length}</span>{' '}
-              {filteredPros.length === 1 ? 'professional' : 'professionals'}
-              {area !== 'All Bhopal' ? ` in ${area}` : ' in Bhopal'}
+              {t('explore.showing')}{' '}
+              <span className="font-semibold text-[#0F172A]">{filteredPros.length}</span>{' '}
+              {filteredPros.length === 1 ? t('explore.professional') : t('explore.professionals')}
+              {area !== 'All Bhopal' ? ` · ${area}` : ' · Bhopal'}
             </p>
 
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 text-xs">
                 <label htmlFor="sort-by" className="text-[#64748B] hidden sm:inline">
-                  Sort:
+                  {t('explore.sort')}
                 </label>
                 <select
                   id="sort-by"
@@ -385,11 +390,11 @@ export function ExplorePage() {
                   onChange={(e) => setSortBy(e.target.value)}
                   className="px-3 py-2 text-xs font-medium bg-white border border-[#D0D5DD] rounded-lg text-[#0F172A]"
                 >
-                  <option value="relevance">Relevance</option>
-                  <option value="rating">Highest Rated</option>
-                  <option value="price_asc">Price: Low to High</option>
-                  <option value="price_desc">Price: High to Low</option>
-                  <option value="distance">Nearest First</option>
+                  <option value="relevance">{t('explore.sortRelevance')}</option>
+                  <option value="rating">{t('explore.sortRating')}</option>
+                  <option value="price_asc">{t('explore.sortPriceAsc')}</option>
+                  <option value="price_desc">{t('explore.sortPriceDesc')}</option>
+                  <option value="distance">{t('explore.sortDistance')}</option>
                 </select>
               </div>
 
@@ -403,7 +408,7 @@ export function ExplorePage() {
                   aria-label="Grid view"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">List</span>
+                  <span className="hidden sm:inline">{t('explore.listView')}</span>
                 </button>
                 <button
                   type="button"
@@ -414,7 +419,7 @@ export function ExplorePage() {
                   aria-label="Map view"
                 >
                   <Map className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Area Map</span>
+                  <span className="hidden sm:inline">{t('explore.mapView')}</span>
                 </button>
               </div>
             </div>
@@ -441,9 +446,9 @@ export function ExplorePage() {
           ) : (
             <EmptyState
               icon={Search}
-              title="No matching professionals found"
-              description="Try loosening your price range, switching to All Bhopal, or clearing active filters."
-              actionLabel="Clear All Filters"
+              title={t('explore.emptyTitle')}
+              description={t('explore.emptyDesc')}
+              actionLabel={t('explore.clearAll')}
               onAction={clearFilters}
             />
           )}
@@ -459,7 +464,7 @@ export function ExplorePage() {
           />
           <div className="relative z-10 w-[300px] max-w-[90vw] bg-white h-full overflow-y-auto p-5 flex flex-col">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E4E7EC]">
-              <span className="text-sm font-semibold text-[#0F172A]">Filter Results</span>
+              <span className="text-sm font-semibold text-[#0F172A]">{t('explore.filterResults')}</span>
               <button
                 type="button"
                 onClick={() => setShowFiltersMobile(false)}
@@ -475,7 +480,7 @@ export function ExplorePage() {
               onClick={() => setShowFiltersMobile(false)}
               className="mt-6 w-full py-2.5 text-sm font-semibold text-white bg-[#1A2250] rounded-xl"
             >
-              Show {filteredPros.length} Results
+              {t('explore.showResults', { count: filteredPros.length })}
             </button>
           </div>
         </div>

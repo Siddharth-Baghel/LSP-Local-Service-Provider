@@ -3,30 +3,23 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { ProSidebar } from '../components/navigation/ProSidebar';
 import { ProAvatar } from '../components/common/ProAvatar';
+import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
 import { useAuth } from '../context/AuthContext';
 import { useMarketplace } from '../context/MarketplaceContext';
-
-const ROUTE_TITLES = {
-  '/professional/dashboard': 'Dashboard Overview',
-  '/professional/profile': 'My Professional Profile',
-  '/professional/services': 'My Services',
-  '/professional/enquiries': 'Customer Enquiries',
-  '/professional/bookings': 'Appointments & Bookings',
-  '/professional/availability': 'Availability Schedule',
-  '/professional/reviews': 'Client Reviews',
-  '/professional/earnings': 'Earnings & Payouts',
-  '/professional/settings': 'Account Settings',
-};
+import { useLanguage } from '../context/LanguageContext';
 
 export function ProfessionalLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { currentUser } = useAuth();
   const { getProfessionalById } = useMarketplace();
+  const { t } = useLanguage();
   const location = useLocation();
 
   const proId = currentUser?.professionalId || 'pro-arjun-mehta';
   const pro = getProfessionalById(proId);
-  const pageTitle = ROUTE_TITLES[location.pathname] || 'Professional Studio';
+  const pageTitle = t(`routes.${location.pathname}`) !== `routes.${location.pathname}`
+    ? t(`routes.${location.pathname}`)
+    : t('nav.studio');
 
   return (
     <div className="min-h-screen flex bg-[#F8F9FB]">
@@ -45,7 +38,7 @@ export function ProfessionalLayout() {
             </button>
             <div className="min-w-0">
               <p className="text-[11px] text-[#64748B] leading-none mb-1 hidden sm:block">
-                Professional Workspace
+                {t('nav.proWorkspace')}
               </p>
               <h1 className="text-[15px] sm:text-base font-semibold text-[#0F172A] truncate leading-tight">
                 {pageTitle}
@@ -54,7 +47,8 @@ export function ProfessionalLayout() {
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="text-right hidden sm:block">
+            <LanguageSwitcher />
+            <div className="text-right hidden sm:block pl-2 border-l border-[#E4E7EC]">
               <p className="text-xs font-semibold text-[#0F172A] leading-tight">
                 {pro?.name || currentUser?.name || 'Professional'}
               </p>

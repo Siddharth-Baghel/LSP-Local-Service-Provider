@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CategoryIcon } from '../common/CategoryIcon';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function CategoryCard({ category, count = 0 }) {
+  const { t, localizeCategory } = useLanguage();
   return (
     <Link
       to={`/explore?category=${category.id}`}
@@ -17,15 +19,15 @@ export function CategoryCard({ category, count = 0 }) {
             <CategoryIcon name={category.icon} className="w-5 h-5" />
           </div>
           <span className="text-xs font-medium text-[#64748B] tabular-nums">
-            {count} {count === 1 ? 'pro' : 'pros'}
+            {count} {count === 1 ? t('common.pro') : t('common.pros')}
           </span>
         </div>
 
         <h3 className="text-base font-semibold text-[#0F172A] mb-2 group-hover:text-[#1A2250] transition-colors">
-          {category.name}
+          {localizeCategory(category.id, 'name')}
         </h3>
         <p className="text-sm text-[#64748B] leading-relaxed mb-4">
-          {category.description}
+          {localizeCategory(category.id, 'description')}
         </p>
       </div>
 

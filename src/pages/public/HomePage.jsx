@@ -15,6 +15,7 @@ import { AREA_NAMES } from '../../data/locations';
 import { HERO_IMAGE } from '../../data/professionals';
 import { FAQS, TESTIMONIALS } from '../../data/initialState';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { CategoryCard } from '../../components/cards/CategoryCard';
 import { ProfessionalCard } from '../../components/cards/ProfessionalCard';
 import { EnquiryModal } from '../../components/forms/EnquiryModal';
@@ -22,6 +23,7 @@ import { BookingModal } from '../../components/forms/BookingModal';
 
 export function HomePage() {
   const { professionals, selectedLocation, setSelectedLocation } = useMarketplace();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [query, setQuery] = useState('');
@@ -60,17 +62,17 @@ export function HomePage() {
   };
 
   const customerSteps = [
-    { num: '01', title: 'Discover professionals', desc: 'Search by skill, category, or Bhopal locality to see nearby independent experts.' },
-    { num: '02', title: 'Compare profiles', desc: 'Review verified experience, service pricing in INR, portfolios, and honest ratings.' },
-    { num: '03', title: 'Connect or request', desc: 'Send a custom project enquiry or book an appointment slot directly in minutes.' },
-    { num: '04', title: 'Get work completed', desc: 'Track status updates cleanly from acceptance through completion and share feedback.' },
+    { num: '01', title: t('home.custStep1Title'), desc: t('home.custStep1Desc') },
+    { num: '02', title: t('home.custStep2Title'), desc: t('home.custStep2Desc') },
+    { num: '03', title: t('home.custStep3Title'), desc: t('home.custStep3Desc') },
+    { num: '04', title: t('home.custStep4Title'), desc: t('home.custStep4Desc') },
   ];
 
   const proSteps = [
-    { num: '01', title: 'Create your profile', desc: 'List your title, experience, Bhopal service areas, bio, and credentials.' },
-    { num: '02', title: 'Showcase your skills', desc: 'Add services with transparent pricing, portfolio samples, and working hours.' },
-    { num: '03', title: 'Receive enquiries', desc: 'Review incoming project briefs and appointment requests from one workspace.' },
-    { num: '04', title: 'Grow your business', desc: 'Deliver great work, earn client reviews, and monitor enquiries and earnings.' },
+    { num: '01', title: t('home.proStep1Title'), desc: t('home.proStep1Desc') },
+    { num: '02', title: t('home.proStep2Title'), desc: t('home.proStep2Desc') },
+    { num: '03', title: t('home.proStep3Title'), desc: t('home.proStep3Desc') },
+    { num: '04', title: t('home.proStep4Title'), desc: t('home.proStep4Desc') },
   ];
 
   return (
@@ -82,15 +84,15 @@ export function HomePage() {
             {/* Left content */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <p className="text-xs font-semibold text-[#0F766E] mb-4 tracking-wide">
-                Bhopal, Madhya Pradesh · {professionals.length} Local Professionals
+                {t('home.regionNote', { count: professionals.length })}
               </p>
 
               <h1 className="text-[clamp(2.2rem,4.2vw,3.5rem)] font-bold tracking-tight text-[#0F172A] leading-[1.08] text-balance mb-5">
-                Discover the Right Professionals, Right Around You.
+                {t('home.heroTitle')}
               </h1>
 
               <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl mb-8">
-                Connect with talented local professionals for everyday services, creative projects and expert assistance.
+                {t('home.heroDesc')}
               </p>
 
               {/* Search bar */}
@@ -106,7 +108,7 @@ export function HomePage() {
                     aria-label="Select Bhopal locality"
                     className="w-full text-sm font-medium text-[#0F172A] bg-transparent outline-none cursor-pointer"
                   >
-                    <option value="All Bhopal">All Bhopal</option>
+                    <option value="All Bhopal">{t('common.allBhopal')}</option>
                     {AREA_NAMES.map((name) => (
                       <option key={name} value={name}>
                         {name}
@@ -121,7 +123,7 @@ export function HomePage() {
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Designer, electrician, tutor, developer..."
+                    placeholder={t('home.searchPlaceholder')}
                     className="w-full text-sm text-[#0F172A] placeholder:text-[#94A3B8] bg-transparent outline-none"
                   />
                 </div>
@@ -130,13 +132,13 @@ export function HomePage() {
                   type="submit"
                   className="px-6 py-3 text-sm font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-xl transition-colors whitespace-nowrap shrink-0"
                 >
-                  Search
+                  {t('common.search')}
                 </button>
               </form>
 
               {/* Popular suggestions */}
               <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-[#64748B]">
-                <span className="font-medium text-[#475569]">Popular:</span>
+                <span className="font-medium text-[#475569]">{t('home.popular')}</span>
                 {POPULAR_SEARCHES.slice(0, 5).map((term, idx) => (
                   <span key={term} className="inline-flex items-center gap-2">
                     <button
@@ -170,7 +172,7 @@ export function HomePage() {
                     Creative · Technical · Education · Skilled · Events
                   </p>
                   <p className="text-sm font-semibold mt-0.5">
-                    Real neighborhood talent across 6 major categories.
+                    {t('home.heroMediaCaption')}
                   </p>
                 </div>
               </div>
@@ -181,19 +183,19 @@ export function HomePage() {
           <div className="mt-10 pt-8 border-t border-[#E4E7EC] grid grid-cols-2 lg:grid-cols-4 gap-6 tabular-nums">
             <div>
               <p className="text-2xl font-bold text-[#0F172A]">{professionals.length}+</p>
-              <p className="text-xs text-[#64748B] mt-0.5">Verified & listed professionals</p>
+              <p className="text-xs text-[#64748B] mt-0.5">{t('home.statPros')}</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-[#0F172A]">6</p>
-              <p className="text-xs text-[#64748B] mt-0.5">Service categories, 25+ skills</p>
+              <p className="text-xs text-[#64748B] mt-0.5">{t('home.statCats')}</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-[#0F172A]">7</p>
-              <p className="text-xs text-[#64748B] mt-0.5">Bhopal localities covered</p>
+              <p className="text-xs text-[#64748B] mt-0.5">{t('home.statAreas')}</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#0F172A]">2 modes</p>
-              <p className="text-xs text-[#64748B] mt-0.5">Project enquiries & direct bookings</p>
+              <p className="text-2xl font-bold text-[#0F172A]">{t('home.statModesVal')}</p>
+              <p className="text-xs text-[#64748B] mt-0.5">{t('home.statModes')}</p>
             </div>
           </div>
         </div>
@@ -204,17 +206,17 @@ export function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A]">
-              Explore by Category
+              {t('home.exploreByCat')}
             </h2>
             <p className="text-sm text-[#64748B] mt-1.5">
-              From creative studios to everyday home technicians and private tutors.
+              {t('home.exploreByCatDesc')}
             </p>
           </div>
           <Link
             to="/categories"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A2250] hover:text-[#252E68] whitespace-nowrap"
           >
-            View all categories
+            {t('home.viewAllCats')}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -231,17 +233,17 @@ export function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A]">
-              Featured Professionals in Bhopal
+              {t('home.featuredTitle')}
             </h2>
             <p className="text-sm text-[#64748B] mt-1.5">
-              Trusted specialists with strong reviews, clear starting rates, and active availability.
+              {t('home.featuredDesc')}
             </p>
           </div>
           <Link
             to="/explore"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A2250] hover:text-[#252E68] whitespace-nowrap"
           >
-            Browse all {professionals.length} pros
+            {t('home.browseAll', { count: professionals.length })}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -264,10 +266,10 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
             <div>
               <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A]">
-                How Skillora Works
+                {t('home.howTitle')}
               </h2>
               <p className="text-sm text-[#64748B] mt-1.5">
-                Clear workflows whether you are hiring local talent or offering your expertise.
+                {t('home.howDesc')}
               </p>
             </div>
 
@@ -281,7 +283,7 @@ export function HomePage() {
                     : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
-                For Customers
+                {t('home.forCustomers')}
               </button>
               <button
                 type="button"
@@ -292,7 +294,7 @@ export function HomePage() {
                     : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
-                For Professionals
+                {t('home.forPros')}
               </button>
             </div>
           </div>
@@ -316,14 +318,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* WHY SKILLORA — Asymmetric Bento */}
+      {/* WHY LSP — Asymmetric Bento */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-xl mb-8">
           <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A]">
-            Why Choose Skillora
+            {t('home.whyTitle')}
           </h2>
           <p className="text-sm text-[#64748B] mt-1.5">
-            Designed around real local relationships rather than generic bidding feeds.
+            {t('home.whyDesc')}
           </p>
         </div>
 
@@ -334,10 +336,10 @@ export function HomePage() {
             </div>
             <div>
               <h3 className="text-xl font-semibold mb-2">
-                Two Engagement Modes Built for Real Work
+                {t('home.why1Title')}
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
-                Send detailed project enquiries for custom creative, tech, or event engagements—or book fixed-time service appointments for electricians, tutors, and wellness sessions.
+                {t('home.why1Desc')}
               </p>
             </div>
           </div>
@@ -348,10 +350,10 @@ export function HomePage() {
             </div>
             <div>
               <h3 className="text-base font-semibold text-[#0F172A] mb-1.5">
-                Transparent Credentials
+                {t('home.why2Title')}
               </h3>
               <p className="text-sm text-[#64748B] leading-relaxed">
-                See verified marks, years of experience, service localities, and clear INR starting rates upfront.
+                {t('home.why2Desc')}
               </p>
             </div>
           </div>
@@ -362,10 +364,10 @@ export function HomePage() {
             </div>
             <div>
               <h3 className="text-base font-semibold text-[#0F172A] mb-1.5">
-                Hyperlocal Filtering
+                {t('home.why3Title')}
               </h3>
               <p className="text-sm text-[#64748B] leading-relaxed">
-                Filter quickly across MP Nagar, Arera Colony, Shahpura, Kolar Road, BHEL, and New Market.
+                {t('home.why3Desc')}
               </p>
             </div>
           </div>
@@ -377,17 +379,17 @@ export function HomePage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <h3 className="text-base font-semibold text-[#0F172A] mb-1.5">
-                  Dedicated Customer & Professional Workspaces
+                  {t('home.why4Title')}
                 </h3>
                 <p className="text-sm text-[#64748B] leading-relaxed max-w-lg">
-                  Customers track saved pros, enquiries, and appointments; professionals manage services, working hours, requests, reviews, and earnings cleanly.
+                  {t('home.why4Desc')}
                 </p>
               </div>
               <Link
                 to="/how-it-works"
                 className="text-sm font-semibold text-[#1A2250] hover:underline whitespace-nowrap shrink-0"
               >
-                Learn more →
+                {t('home.learnMore')}
               </Link>
             </div>
           </div>
@@ -399,17 +401,17 @@ export function HomePage() {
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A]">
-              Top-Rated Local Talent
+              {t('home.topRatedTitle')}
             </h2>
             <p className="text-sm text-[#64748B] mt-1.5">
-              Highest client satisfaction scores across Bhopal.
+              {t('home.topRatedDesc')}
             </p>
           </div>
           <Link
             to="/explore?sort=rating"
             className="text-sm font-semibold text-[#1A2250] hover:underline whitespace-nowrap"
           >
-            Sort all by rating →
+            {t('home.sortByRating')}
           </Link>
         </div>
 
@@ -428,7 +430,7 @@ export function HomePage() {
       {/* TESTIMONIALS */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A] mb-8">
-          What Bhopal Says
+          {t('home.testimonialsTitle')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {TESTIMONIALS.map((item) => (
@@ -452,12 +454,12 @@ export function HomePage() {
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="p-8 sm:p-12 bg-[#0F1533] text-white rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold text-[#14B8A6] mb-3">For Independent Professionals</p>
+            <p className="text-xs font-semibold text-[#14B8A6] mb-3">{t('home.ctaKicker')}</p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-balance">
-              Turn local reputation into steady enquiries.
+              {t('home.ctaTitle')}
             </h2>
             <p className="text-sm text-slate-300 mt-3 leading-relaxed">
-              Showcase your portfolio, set transparent INR rates, configure working hours, and manage customer bookings from a focused professional studio.
+              {t('home.ctaDesc')}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
@@ -465,13 +467,13 @@ export function HomePage() {
               to="/register?role=professional"
               className="px-6 py-3 text-sm font-semibold bg-white text-[#1A2250] hover:bg-slate-100 rounded-xl transition-colors whitespace-nowrap"
             >
-              Create Pro Profile
+              {t('home.createProProfile')}
             </Link>
             <Link
               to="/login"
               className="px-6 py-3 text-sm font-semibold text-white border border-white/25 hover:bg-white/10 rounded-xl transition-colors whitespace-nowrap"
             >
-              Try Demo Dashboard
+              {t('home.tryDemoDash')}
             </Link>
           </div>
         </div>
@@ -481,10 +483,10 @@ export function HomePage() {
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A]">
-            Frequently Asked Questions
+            {t('home.faqTitle')}
           </h2>
           <p className="text-sm text-[#64748B] mt-1.5">
-            Quick answers about discovering talent and using Skillora.
+            {t('home.faqDesc')}
           </p>
         </div>
 

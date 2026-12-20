@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { User, Briefcase, ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { CATEGORIES } from '../../data/categories';
 import { AREA_NAMES } from '../../data/locations';
@@ -15,6 +16,7 @@ export function RegisterPage() {
 
   const { registerCustomer, registerProfessional } = useAuth();
   const { createProfessionalProfile } = useMarketplace();
+  const { t, localizeCategory, language } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -39,13 +41,13 @@ export function RegisterPage() {
 
   const validate = () => {
     const next = {};
-    if (!form.name.trim()) next.name = 'Full name is required.';
-    if (!validateEmail(form.email)) next.email = 'Enter a valid email address.';
-    if (form.password.length < 6) next.password = 'Password must be at least 6 characters.';
+    if (!form.name.trim()) next.name = t('auth.errNameReq');
+    if (!validateEmail(form.email)) next.email = t('auth.errInvalidEmail');
+    if (form.password.length < 6) next.password = t('auth.errPassMin');
     if (role === 'professional') {
-      if (!validatePhone(form.phone)) next.phone = 'Enter a valid 10-digit phone number.';
-      if (!form.title.trim()) next.title = 'Enter your professional title.';
-      if (!form.city.trim()) next.city = 'City is required.';
+      if (!validatePhone(form.phone)) next.phone = t('auth.errPhoneReq');
+      if (!form.title.trim()) next.title = t('auth.errTitleReq');
+      if (!form.city.trim()) next.city = t('auth.errCityReq');
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -61,7 +63,12 @@ export function RegisterPage() {
         setErrors({ email: res.error });
         return;
       }
-      showToast('Welcome to Skillora! Your customer account is ready.', 'success');
+      showToast(
+        language === 'hi'
+          ? 'LSP (लोकल सर्विस प्रोवाइडर) में स्वागत है! आपका ग्राहक खाता तैयार है।'
+          : 'Welcome to LSP (Local Service Provider)! Your customer account is ready.',
+        'success'
+      );
       navigate('/customer/dashboard');
     } else {
       const res = registerProfessional(form);
@@ -79,7 +86,12 @@ export function RegisterPage() {
         area: form.area,
         experience: form.experience,
       });
-      showToast('Professional account created! Complete your profile to stand out.', 'success');
+      showToast(
+        language === 'hi'
+          ? 'विशेषज्ञ खाता बन गया! ग्राहकों का भरोसा बढ़ाने के लिए प्रोफ़ाइल पूरी करें।'
+          : 'Professional account created! Complete your profile to stand out.',
+        'success'
+      );
       navigate('/professional/dashboard');
     }
   };
@@ -87,9 +99,9 @@ export function RegisterPage() {
   return (
     <div className="bg-white border border-[#E4E7EC] rounded-2xl p-6 sm:p-8 shadow-card space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Create your account</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">{t('auth.registerTitle')}</h1>
         <p className="text-sm text-[#64748B] mt-1">
-          Choose how you plan to use Skillora in Bhopal.
+          {t('auth.registerSubtitle')}
         </p>
       </div>
 
@@ -108,8 +120,8 @@ export function RegisterPage() {
           }`}
         >
           <User className="w-4 h-4 mb-1.5" />
-          <p className="text-sm font-semibold text-[#0F172A]">Customer</p>
-          <p className="text-[11px] text-[#64748B]">Discover & hire talent</p>
+          <p className="text-sm font-semibold text-[#0F172A]">{t('auth.roleCustomer')}</p>
+          <p className="text-[11px] text-[#64748B]">{t('auth.roleCustomerDesc')}</p>
         </button>
 
         <button
@@ -125,25 +137,25 @@ export function RegisterPage() {
           }`}
         >
           <Briefcase className="w-4 h-4 mb-1.5" />
-          <p className="text-sm font-semibold text-[#0F172A]">Professional</p>
-          <p className="text-[11px] text-[#64748B]">List services & grow</p>
+          <p className="text-sm font-semibold text-[#0F172A]">{t('auth.rolePro')}</p>
+          <p className="text-[11px] text-[#64748B]">{t('auth.roleProDesc')}</p>
         </button>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        <FormField label="Full Name" required htmlFor="reg-name" error={errors.name}>
+        <FormField label={t('auth.fullName')} required htmlFor="reg-name" error={errors.name}>
           <input
             id="reg-name"
             type="text"
             value={form.name}
             onChange={(e) => updateField('name', e.target.value)}
-            placeholder="e.g., Priya Sharma"
+            placeholder={language === 'hi' ? 'जैसे: प्रिया शर्मा' : 'e.g., Priya Sharma'}
             className={inputClassName(Boolean(errors.name))}
           />
         </FormField>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <FormField label="Email Address" required htmlFor="reg-email" error={errors.email}>
+          <FormField label={t('auth.emailLabel')} required htmlFor="reg-email" error={errors.email}>
             <input
               id="reg-email"
               type="email"
@@ -155,7 +167,7 @@ export function RegisterPage() {
           </FormField>
 
           <FormField
-            label="Phone Number"
+            label={t('auth.phone')}
             required={role === 'professional'}
             htmlFor="reg-phone"
             error={errors.phone}
@@ -171,13 +183,13 @@ export function RegisterPage() {
           </FormField>
         </div>
 
-        <FormField label="Password" required htmlFor="reg-pass" error={errors.password}>
+        <FormField label={t('auth.passwordLabel')} required htmlFor="reg-pass" error={errors.password}>
           <input
             id="reg-pass"
             type="password"
             value={form.password}
             onChange={(e) => updateField('password', e.target.value)}
-            placeholder="Minimum 6 characters"
+            placeholder={language === 'hi' ? 'कम से कम 6 अक्षर' : 'Minimum 6 characters'}
             className={inputClassName(Boolean(errors.password))}
           />
         </FormField>
@@ -185,7 +197,7 @@ export function RegisterPage() {
         {role === 'professional' ? (
           <div className="pt-3 border-t border-[#F1F5F9] space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <FormField label="Category" required htmlFor="reg-cat">
+              <FormField label={t('auth.category')} required htmlFor="reg-cat">
                 <select
                   id="reg-cat"
                   value={form.category}
@@ -194,13 +206,13 @@ export function RegisterPage() {
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat.id} value={cat.id}>
-                      {cat.name}
+                      {localizeCategory(cat).name}
                     </option>
                   ))}
                 </select>
               </FormField>
 
-              <FormField label="Experience (Years)" htmlFor="reg-exp">
+              <FormField label={t('auth.expYears')} htmlFor="reg-exp">
                 <input
                   id="reg-exp"
                   type="number"
@@ -213,19 +225,23 @@ export function RegisterPage() {
               </FormField>
             </div>
 
-            <FormField label="Professional Title" required htmlFor="reg-title" error={errors.title}>
+            <FormField label={t('auth.proTitle')} required htmlFor="reg-title" error={errors.title}>
               <input
                 id="reg-title"
                 type="text"
                 value={form.title}
                 onChange={(e) => updateField('title', e.target.value)}
-                placeholder="e.g., Wedding Photographer, Electrician"
+                placeholder={
+                  language === 'hi'
+                    ? 'जैसे: वेडिंग फोटोग्राफर, इलेक्ट्रीशियन'
+                    : 'e.g., Wedding Photographer, Electrician'
+                }
                 className={inputClassName(Boolean(errors.title))}
               />
             </FormField>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <FormField label="City" required htmlFor="reg-city" error={errors.city}>
+              <FormField label={t('auth.city')} required htmlFor="reg-city" error={errors.city}>
                 <input
                   id="reg-city"
                   type="text"
@@ -235,7 +251,7 @@ export function RegisterPage() {
                 />
               </FormField>
 
-              <FormField label="Primary Area" htmlFor="reg-area">
+              <FormField label={t('auth.primaryArea')} htmlFor="reg-area">
                 <select
                   id="reg-area"
                   value={form.area}
@@ -252,7 +268,7 @@ export function RegisterPage() {
             </div>
           </div>
         ) : (
-          <FormField label="Preferred Bhopal Locality" htmlFor="reg-area-cust">
+          <FormField label={t('auth.preferredArea')} htmlFor="reg-area-cust">
             <select
               id="reg-area-cust"
               value={form.area}
@@ -272,15 +288,15 @@ export function RegisterPage() {
           type="submit"
           className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-xl transition-colors"
         >
-          {role === 'professional' ? 'Create Professional Account' : 'Create Customer Account'}
+          {role === 'professional' ? t('auth.createProBtn') : t('auth.createCustBtn')}
           <ArrowRight className="w-4 h-4" />
         </button>
       </form>
 
       <p className="text-xs text-center text-[#64748B] pt-2 border-t border-[#F1F5F9]">
-        Already have an account?{' '}
+        {t('auth.haveAccount')}{' '}
         <Link to="/login" className="font-semibold text-[#1A2250] hover:underline">
-          Login here
+          {t('auth.loginHere')}
         </Link>
       </p>
     </div>

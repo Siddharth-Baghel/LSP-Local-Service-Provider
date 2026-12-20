@@ -2,6 +2,7 @@ import { MapPin } from 'lucide-react';
 import { BHOPAL_AREAS } from '../../data/locations';
 import { formatCurrency } from '../../utils/formatters';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * Interactive schematic neighborhood map for Bhopal.
@@ -10,6 +11,7 @@ import { Link } from 'react-router-dom';
  * or Mapbox once API integration is configured.
  */
 export function BhopalMapPanel({ professionals = [], selectedArea, onSelectArea }) {
+  const { language } = useLanguage();
   const activeAreas = BHOPAL_AREAS.filter((a) => a.id !== 'all');
 
   const countByArea = activeAreas.reduce((acc, area) => {
@@ -22,10 +24,14 @@ export function BhopalMapPanel({ professionals = [], selectedArea, onSelectArea 
       <div className="px-5 py-3.5 border-b border-[#E4E7EC] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
           <MapPin className="w-4 h-4 text-[#1A2250]" aria-hidden="true" />
-          <span>Bhopal Neighborhood Directory</span>
+          <span>
+            {language === 'hi' ? 'भोपाल क्षेत्र निर्देशिका' : 'Bhopal Neighborhood Directory'}
+          </span>
         </div>
         <span className="text-xs text-[#64748B]">
-          Schematic area overview · Select a locality to filter
+          {language === 'hi'
+            ? 'क्षेत्रीय ओवरव्यू · फ़िल्टर करने के लिए इलाका चुनें'
+            : 'Schematic area overview · Select a locality to filter'}
         </span>
       </div>
 
@@ -136,7 +142,11 @@ export function BhopalMapPanel({ professionals = [], selectedArea, onSelectArea 
         <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-[#E4E7EC] p-4 max-h-[380px] overflow-y-auto">
           <div className="flex items-center justify-between mb-3 px-1">
             <span className="text-xs font-semibold text-[#475569]">
-              {selectedArea === 'All Bhopal' ? 'Showing All Localities' : selectedArea}
+              {selectedArea === 'All Bhopal'
+                ? language === 'hi'
+                  ? 'सभी इलाके दिखाए जा रहे हैं'
+                  : 'Showing All Localities'
+                : selectedArea}
             </span>
             {selectedArea !== 'All Bhopal' && (
               <button
@@ -144,7 +154,7 @@ export function BhopalMapPanel({ professionals = [], selectedArea, onSelectArea 
                 onClick={() => onSelectArea('All Bhopal')}
                 className="text-xs font-medium text-[#1A2250] hover:underline"
               >
-                Show all
+                {language === 'hi' ? 'सभी दिखाएं' : 'Show all'}
               </button>
             )}
           </div>
@@ -172,7 +182,9 @@ export function BhopalMapPanel({ professionals = [], selectedArea, onSelectArea 
             ))}
             {professionals.length === 0 && (
               <p className="text-xs text-[#64748B] px-1 py-6 text-center">
-                No professionals match these filters in this area.
+                {language === 'hi'
+                  ? 'इस इलाके में इन फ़िल्टर से मेल खाने वाला कोई विशेषज्ञ नहीं मिला।'
+                  : 'No professionals match these filters in this area.'}
               </p>
             )}
           </div>

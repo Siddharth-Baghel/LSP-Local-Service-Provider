@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CalendarCheck, Calendar, Clock, MapPin } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { EmptyState } from '../../components/common/EmptyState';
@@ -10,6 +11,7 @@ import { formatCurrency, formatDate } from '../../utils/formatters';
 export function ProBookingsPage() {
   const { currentUser } = useAuth();
   const { bookings, updateBookingStatus } = useMarketplace();
+  const { t, localizeStatus, language } = useLanguage();
   const { showToast } = useToast();
 
   const proId = currentUser?.professionalId || 'pro-arjun-mehta';
@@ -20,7 +22,12 @@ export function ProBookingsPage() {
 
   const handleStatus = (id, status) => {
     updateBookingStatus(id, status);
-    showToast(`Booking ${id} updated to ${status}.`, 'success');
+    showToast(
+      language === 'hi'
+        ? `बुकिंग ${id} की स्थिति '${localizeStatus(status)}' हो गई।`
+        : `Booking ${id} updated to ${status}.`,
+      'success'
+    );
   };
 
   return (
@@ -35,7 +42,7 @@ export function ProBookingsPage() {
               filter === tab ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'
             }`}
           >
-            {tab}
+            {tab === 'All' ? t('common.all') : localizeStatus(tab)}
           </button>
         ))}
       </div>
@@ -53,7 +60,8 @@ export function ProBookingsPage() {
                   </div>
                   <h3 className="text-base font-semibold text-[#0F172A]">{b.serviceName}</h3>
                   <p className="text-xs text-[#475569] mt-0.5">
-                    Client: <strong className="font-semibold text-[#0F172A]">{b.customerName}</strong> ({b.customerPhone || b.customerEmail})
+                    {language === 'hi' ? 'ग्राहक:' : 'Client:'}{' '}
+                    <strong className="font-semibold text-[#0F172A]">{b.customerName}</strong> ({b.customerPhone || b.customerEmail})
                   </p>
                 </div>
                 <StatusBadge status={b.status} />
@@ -71,21 +79,21 @@ export function ProBookingsPage() {
                 {b.status === 'Pending' && (
                   <>
                     <button type="button" onClick={() => handleStatus(b.id, 'Accepted')} className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#1A2250] rounded-lg">
-                      Accept Booking
+                      {t('pro.acceptBooking')}
                     </button>
                     <button type="button" onClick={() => handleStatus(b.id, 'Rejected')} className="px-3.5 py-1.5 text-xs font-medium text-[#991B1B] bg-[#FEF2F2] rounded-lg">
-                      Reject
+                      {t('pro.rejectBooking')}
                     </button>
                   </>
                 )}
                 {b.status === 'Accepted' && (
                   <button type="button" onClick={() => handleStatus(b.id, 'In Progress')} className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#5B4B8A] rounded-lg">
-                    Start Service
+                    {t('pro.startService')}
                   </button>
                 )}
                 {['Accepted', 'In Progress'].includes(b.status) && (
                   <button type="button" onClick={() => handleStatus(b.id, 'Completed')} className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#0F766E] rounded-lg">
-                    Mark Completed
+                    {t('pro.markCompleted')}
                   </button>
                 )}
               </div>
@@ -93,7 +101,15 @@ export function ProBookingsPage() {
           ))}
         </div>
       ) : (
-        <EmptyState icon={CalendarCheck} title="No bookings found" description="Service appointments scheduled by customers will appear here." />
+        <EmptyState
+          icon={CalendarCheck}
+          title={t('customer.bkgEmptyTitle')}
+          description={
+            language === 'hi'
+              ? 'ग्राहकों द्वारा बुक की गई सेवाएं यहाँ दिखेंगी।'
+              : 'Service appointments scheduled by customers will appear here.'
+          }
+        />
       )}
     </div>
   );

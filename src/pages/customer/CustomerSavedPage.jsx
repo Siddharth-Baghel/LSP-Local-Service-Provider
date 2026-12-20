@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bookmark } from 'lucide-react';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { ProfessionalCard } from '../../components/cards/ProfessionalCard';
 import { EmptyState } from '../../components/common/EmptyState';
 import { EnquiryModal } from '../../components/forms/EnquiryModal';
@@ -9,6 +10,7 @@ import { BookingModal } from '../../components/forms/BookingModal';
 
 export function CustomerSavedPage() {
   const { savedIds, getProfessionalById } = useMarketplace();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [activePro, setActivePro] = useState(null);
   const [modalMode, setModalMode] = useState(null);
@@ -18,9 +20,9 @@ export function CustomerSavedPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Saved Professionals</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">{t('customer.savedTitle')}</h1>
         <p className="text-sm text-[#64748B] mt-1">
-          Compare bookmarked local talent and reach out whenever you are ready.
+          {t('customer.savedSub')}
         </p>
       </div>
 
@@ -40,9 +42,9 @@ export function CustomerSavedPage() {
       ) : (
         <EmptyState
           icon={Bookmark}
-          title="No saved professionals yet"
-          description="Tap the bookmark icon on any professional card to keep them handy here."
-          actionLabel="Explore Professionals"
+          title={t('customer.savedEmptyTitle')}
+          description={t('customer.savedEmptyDesc')}
+          actionLabel={t('nav.explorePros')}
           onAction={() => navigate('/explore')}
         />
       )}

@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { FormField, inputClassName } from '../../components/common/FormField';
 import { validateEmail } from '../../utils/formatters';
 
 export function LoginPage() {
   const { login, loginAsDemo } = useAuth();
+  const { t, language } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -20,11 +22,11 @@ export function LoginPage() {
     e.preventDefault();
     setError('');
     if (!validateEmail(email)) {
-      setError('Please enter a valid email address.');
+      setError(t('auth.errInvalidEmail'));
       return;
     }
     if (!password) {
-      setError('Please enter your password.');
+      setError(t('auth.errPasswordReq'));
       return;
     }
     const res = login(email, password);
@@ -32,7 +34,12 @@ export function LoginPage() {
       setError(res.error);
       return;
     }
-    showToast(`Welcome back, ${res.user.name.split(' ')[0]}!`, 'success');
+    showToast(
+      language === 'hi'
+        ? `वापसी पर स्वागत है, ${res.user.name.split(' ')[0]}!`
+        : `Welcome back, ${res.user.name.split(' ')[0]}!`,
+      'success'
+    );
     navigate(res.user.role === 'professional' ? '/professional/dashboard' : '/customer/dashboard');
   };
 
@@ -40,7 +47,9 @@ export function LoginPage() {
     const res = loginAsDemo(role);
     if (res.ok) {
       showToast(
-        `Signed in as demo ${role === 'professional' ? 'professional' : 'customer'}.`,
+        language === 'hi'
+          ? `डेमो ${role === 'professional' ? 'विशेषज्ञ' : 'ग्राहक'} खाते में लॉग इन हो गए।`
+          : `Signed in as demo ${role === 'professional' ? 'professional' : 'customer'}.`,
         'success'
       );
       navigate(role === 'professional' ? '/professional/dashboard' : '/customer/dashboard');
@@ -50,29 +59,29 @@ export function LoginPage() {
   return (
     <div className="bg-white border border-[#E4E7EC] rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Sign in to Skillora</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">{t('auth.loginTitle')}</h1>
         <p className="text-sm text-[#64748B] mt-1">
-          Access your saved professionals, enquiries, or studio dashboard.
+          {t('auth.loginSubtitle')}
         </p>
       </div>
 
       {/* Quick demo access */}
       <div className="p-4 bg-[#F8F9FB] border border-[#E4E7EC] rounded-xl space-y-2.5">
-        <p className="text-xs font-semibold text-[#475569]">Try instantly with a demo account</p>
+        <p className="text-xs font-semibold text-[#475569]">{t('auth.quickDemo')}</p>
         <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             onClick={() => handleQuickDemo('customer')}
             className="px-3 py-2 text-xs font-semibold text-[#1A2250] bg-white border border-[#D0D5DD] hover:border-[#1A2250] rounded-lg transition-colors"
           >
-            Customer Demo
+            {t('auth.customerDemo')}
           </button>
           <button
             type="button"
             onClick={() => handleQuickDemo('professional')}
             className="px-3 py-2 text-xs font-semibold text-[#0F766E] bg-white border border-[#D0D5DD] hover:border-[#0F766E] rounded-lg transition-colors"
           >
-            Professional Demo
+            {t('auth.proDemo')}
           </button>
         </div>
       </div>
@@ -87,26 +96,26 @@ export function LoginPage() {
           </div>
         )}
 
-        <FormField label="Email Address" required htmlFor="login-email">
+        <FormField label={t('auth.emailLabel')} required htmlFor="login-email">
           <input
             id="login-email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="aarav@skillora.in"
+            placeholder="aarav@lsp.in"
             className={inputClassName(Boolean(error))}
             autoComplete="email"
           />
         </FormField>
 
-        <FormField label="Password" required htmlFor="login-password">
+        <FormField label={t('auth.passwordLabel')} required htmlFor="login-password">
           <div className="relative">
             <input
               id="login-password"
               type={showPass ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter password"
+              placeholder={language === 'hi' ? 'पासवर्ड दर्ज करें' : 'Enter password'}
               className={`${inputClassName(Boolean(error))} pr-10`}
               autoComplete="current-password"
             />
@@ -123,7 +132,7 @@ export function LoginPage() {
 
         <div className="flex justify-end">
           <Link to="/forgot-password" className="text-xs font-medium text-[#1A2250] hover:underline">
-            Forgot password?
+            {t('auth.forgotLink')}
           </Link>
         </div>
 
@@ -131,15 +140,15 @@ export function LoginPage() {
           type="submit"
           className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-xl transition-colors"
         >
-          Login
+          {t('common.login')}
           <ArrowRight className="w-4 h-4" />
         </button>
       </form>
 
       <p className="text-xs text-center text-[#64748B] pt-2 border-t border-[#F1F5F9]">
-        New to Skillora?{' '}
+        {t('auth.newToLsp')}{' '}
         <Link to="/register" className="font-semibold text-[#1A2250] hover:underline">
-          Create an account
+          {t('auth.createAccount')}
         </Link>
       </p>
     </div>

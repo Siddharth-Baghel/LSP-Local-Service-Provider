@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Inbox, Mail, Phone } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { EmptyState } from '../../components/common/EmptyState';
@@ -10,6 +11,7 @@ import { formatDate } from '../../utils/formatters';
 export function ProEnquiriesPage() {
   const { currentUser } = useAuth();
   const { enquiries, updateEnquiryStatus } = useMarketplace();
+  const { t, localizeStatus, language } = useLanguage();
   const { showToast } = useToast();
 
   const proId = currentUser?.professionalId || 'pro-arjun-mehta';
@@ -23,7 +25,12 @@ export function ProEnquiriesPage() {
   const handleAction = (enq, nextStatus) => {
     const draft = replyDrafts[enq.id];
     updateEnquiryStatus(enq.id, nextStatus, draft !== undefined && draft.trim() ? draft.trim() : enq.response);
-    showToast(`Enquiry ${enq.id} marked as ${nextStatus}.`, 'success');
+    showToast(
+      language === 'hi'
+        ? `पूछताछ ${enq.id} की स्थिति '${localizeStatus(nextStatus)}' हो गई।`
+        : `Enquiry ${enq.id} marked as ${nextStatus}.`,
+      'success'
+    );
   };
 
   const handleSendReply = (enq) => {
@@ -31,7 +38,12 @@ export function ProEnquiriesPage() {
     if (!text) return;
     updateEnquiryStatus(enq.id, enq.status === 'Pending' ? 'Accepted' : enq.status, text);
     setReplyDrafts((prev) => ({ ...prev, [enq.id]: '' }));
-    showToast(`Response sent to ${enq.customerName}.`, 'success');
+    showToast(
+      language === 'hi'
+        ? `${enq.customerName} को उत्तर भेज दिया गया।`
+        : `Response sent to ${enq.customerName}.`,
+      'success'
+    );
   };
 
   return (
@@ -46,7 +58,7 @@ export function ProEnquiriesPage() {
               filter === tab ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'
             }`}
           >
-            {tab}
+            {tab === 'All' ? t('common.all') : localizeStatus(tab)}
           </button>
         ))}
       </div>
@@ -65,7 +77,7 @@ export function ProEnquiriesPage() {
                     <span className="font-medium text-[#0F172A] tabular-nums">{enq.budgetRange}</span>
                   </div>
                   <h3 className="text-base font-semibold text-[#0F172A]">{enq.projectTitle}</h3>
-                  <p className="text-xs text-[#475569] mt-0.5">Service: {enq.serviceName}</p>
+                  <p className="text-xs text-[#475569] mt-0.5">{enq.serviceName}</p>
                 </div>
                 <StatusBadge status={enq.status} />
               </div>
@@ -73,7 +85,7 @@ export function ProEnquiriesPage() {
               <p className="text-sm text-[#475569] leading-relaxed">{enq.description}</p>
               {enq.requirements && (
                 <p className="text-xs text-[#64748B]">
-                  <strong className="text-[#334155]">Notes:</strong> {enq.requirements}
+                  <strong className="text-[#334155]">{language === 'hi' ? 'नोट्स:' : 'Notes:'}</strong> {enq.requirements}
                 </p>
               )}
 
@@ -88,7 +100,9 @@ export function ProEnquiriesPage() {
 
               {enq.response && (
                 <div className="p-3 bg-[#F8F9FB] rounded-lg text-xs text-[#334155]">
-                  <span className="font-semibold text-[#1A2250]">Your response: </span>
+                  <span className="font-semibold text-[#1A2250]">
+                    {language === 'hi' ? 'आपका उत्तर: ' : 'Your response: '}
+                  </span>
                   {enq.response}
                 </div>
               )}
@@ -100,7 +114,7 @@ export function ProEnquiriesPage() {
                     type="text"
                     value={replyDrafts[enq.id] ?? ''}
                     onChange={(e) => setReplyDrafts((p) => ({ ...p, [enq.id]: e.target.value }))}
-                    placeholder="Write a reply or next steps for this client..."
+                    placeholder={t('pro.replyPlaceholder')}
                     className="flex-1 px-3.5 py-2 text-xs bg-white border border-[#D0D5DD] rounded-lg outline-none focus:border-[#1A2250]"
                   />
                   <button
@@ -108,7 +122,7 @@ export function ProEnquiriesPage() {
                     onClick={() => handleSendReply(enq)}
                     className="px-4 py-2 text-xs font-semibold text-[#1A2250] bg-[#F3F4FA] hover:bg-[#E8EAF6] rounded-lg whitespace-nowrap"
                   >
-                    Send Reply
+                    {t('pro.sendReply')}
                   </button>
                 </div>
 
@@ -120,14 +134,14 @@ export function ProEnquiriesPage() {
                         onClick={() => handleAction(enq, 'Accepted')}
                         className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-lg"
                       >
-                        Accept Enquiry
+                        {t('pro.acceptEnquiry')}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleAction(enq, 'Rejected')}
                         className="px-3.5 py-1.5 text-xs font-medium text-[#991B1B] bg-[#FEF2F2] hover:bg-[#FEE2E2] rounded-lg"
                       >
-                        Decline
+                        {t('common.decline')}
                       </button>
                     </>
                   )}
@@ -137,7 +151,7 @@ export function ProEnquiriesPage() {
                       onClick={() => handleAction(enq, 'In Progress')}
                       className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#5B4B8A] rounded-lg"
                     >
-                      Mark In Progress
+                      {t('pro.markInProgress')}
                     </button>
                   )}
                   {['Accepted', 'In Progress'].includes(enq.status) && (
@@ -146,7 +160,7 @@ export function ProEnquiriesPage() {
                       onClick={() => handleAction(enq, 'Completed')}
                       className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#0F766E] rounded-lg"
                     >
-                      Mark Completed
+                      {t('pro.markCompleted')}
                     </button>
                   )}
                 </div>
@@ -155,7 +169,15 @@ export function ProEnquiriesPage() {
           ))}
         </div>
       ) : (
-        <EmptyState icon={Inbox} title="No enquiries in this status" description="Incoming client briefs will show up here for review and response." />
+        <EmptyState
+          icon={Inbox}
+          title={t('customer.enqEmptyTitle')}
+          description={
+            language === 'hi'
+              ? 'ग्राहकों की ओर से आने वाले प्रोजेक्ट ब्रीफ समीक्षा के लिए यहाँ दिखेंगे।'
+              : 'Incoming client briefs will show up here for review and response.'
+          }
+        />
       )}
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Calendar, Plus, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { formatDate } from '../../utils/formatters';
 import { FormField, inputClassName } from '../../components/common/FormField';
@@ -11,6 +12,7 @@ const ALL_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export function ProAvailabilityPage() {
   const { currentUser } = useAuth();
   const { getProfessionalById, updateProfessional } = useMarketplace();
+  const { t, language } = useLanguage();
   const { showToast } = useToast();
 
   const proId = currentUser?.professionalId || 'pro-arjun-mehta';
@@ -41,7 +43,10 @@ export function ProAvailabilityPage() {
       availabilityLabel: available ? availabilityLabel : 'Currently booked',
       workingHours: { days, start, end, unavailableDates },
     });
-    showToast('Availability schedule saved.', 'success');
+    showToast(
+      language === 'hi' ? 'उपलब्धता समय-सारणी सेव हो गई।' : 'Availability schedule saved.',
+      'success'
+    );
   };
 
   return (
@@ -49,8 +54,8 @@ export function ProAvailabilityPage() {
       <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-semibold text-[#0F172A]">Current Booking Status</h2>
-            <p className="text-xs text-[#64748B] mt-0.5">Control whether customers see you as open for new work.</p>
+            <h2 className="text-base font-semibold text-[#0F172A]">{t('pro.bookingStatusTitle')}</h2>
+            <p className="text-xs text-[#64748B] mt-0.5">{t('pro.bookingStatusSub')}</p>
           </div>
           <label className="inline-flex items-center gap-2.5 cursor-pointer text-sm font-medium text-[#0F172A]">
             <input
@@ -59,17 +64,17 @@ export function ProAvailabilityPage() {
               onChange={(e) => setAvailable(e.target.checked)}
               className="w-4 h-4 accent-[#0F766E]"
             />
-            <span>{available ? 'Accepting requests' : 'Paused'}</span>
+            <span>{available ? t('pro.acceptingReq') : t('pro.paused')}</span>
           </label>
         </div>
 
-        <FormField label="Availability Note" htmlFor="av-label">
+        <FormField label={language === 'hi' ? 'उपलब्धता नोट' : 'Availability Note'} htmlFor="av-label">
           <input
             id="av-label"
             type="text"
             value={availabilityLabel}
             onChange={(e) => setAvailabilityLabel(e.target.value)}
-            placeholder="e.g., Available this week"
+            placeholder={language === 'hi' ? 'जैसे: इस सप्ताह उपलब्ध' : 'e.g., Available this week'}
             className={inputClassName(false)}
           />
         </FormField>
@@ -77,8 +82,12 @@ export function ProAvailabilityPage() {
 
       <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-5">
         <div>
-          <h2 className="text-base font-semibold text-[#0F172A]">Working Days</h2>
-          <p className="text-xs text-[#64748B] mt-0.5">Select the days customers can schedule visits or consultations.</p>
+          <h2 className="text-base font-semibold text-[#0F172A]">{t('pro.workingDays')}</h2>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            {language === 'hi'
+              ? 'वे दिन चुनें जब ग्राहक बुकिंग या परामर्श शेड्यूल कर सकते हैं।'
+              : 'Select the days customers can schedule visits or consultations.'}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           {ALL_DAYS.map((day) => {
@@ -99,10 +108,10 @@ export function ProAvailabilityPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <FormField label="Opening Time" htmlFor="av-start">
+          <FormField label={t('pro.openingTime')} htmlFor="av-start">
             <input id="av-start" type="time" value={start} onChange={(e) => setStart(e.target.value)} className={inputClassName(false)} />
           </FormField>
-          <FormField label="Closing Time" htmlFor="av-end">
+          <FormField label={t('pro.closingTime')} htmlFor="av-end">
             <input id="av-end" type="time" value={end} onChange={(e) => setEnd(e.target.value)} className={inputClassName(false)} />
           </FormField>
         </div>
@@ -110,8 +119,12 @@ export function ProAvailabilityPage() {
 
       <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-[#0F172A]">Unavailable Dates</h2>
-          <p className="text-xs text-[#64748B] mt-0.5">Customers will be blocked from booking appointments on these dates.</p>
+          <h2 className="text-base font-semibold text-[#0F172A]">{t('pro.unavailableDates')}</h2>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            {language === 'hi'
+              ? 'इन तिथियों पर ग्राहक अपॉइंटमेंट बुक नहीं कर पाएंगे।'
+              : 'Customers will be blocked from booking appointments on these dates.'}
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-2 max-w-sm">
@@ -127,7 +140,7 @@ export function ProAvailabilityPage() {
             className="inline-flex items-center gap-1 px-4 py-2 text-xs font-semibold text-[#1A2250] bg-[#F3F4FA] rounded-lg"
           >
             <Plus className="w-3.5 h-3.5" />
-            Block Date
+            {t('pro.blockDate')}
           </button>
         </div>
 
@@ -149,14 +162,16 @@ export function ProAvailabilityPage() {
             </span>
           ))}
           {unavailableDates.length === 0 && (
-            <p className="text-xs text-[#64748B]">No blocked dates configured.</p>
+            <p className="text-xs text-[#64748B]">
+              {language === 'hi' ? 'कोई ब्लॉक तिथि सेट नहीं है।' : 'No blocked dates configured.'}
+            </p>
           )}
         </div>
       </section>
 
       <div className="flex justify-end">
         <button type="submit" className="px-6 py-2.5 text-sm font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-xl transition-colors">
-          Save Availability
+          {t('pro.saveAvailability')}
         </button>
       </div>
     </form>

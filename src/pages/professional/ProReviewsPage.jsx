@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Star } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { RatingStars } from '../../components/common/RatingStars';
 import { formatDate } from '../../utils/formatters';
@@ -9,6 +10,7 @@ import { formatDate } from '../../utils/formatters';
 export function ProReviewsPage() {
   const { currentUser } = useAuth();
   const { getProfessionalById, getReviewsForPro, replyToReview } = useMarketplace();
+  const { t, language } = useLanguage();
   const { showToast } = useToast();
 
   const proId = currentUser?.professionalId || 'pro-arjun-mehta';
@@ -28,7 +30,7 @@ export function ProReviewsPage() {
     if (!text) return;
     replyToReview(revId, text);
     setDrafts((prev) => ({ ...prev, [revId]: '' }));
-    showToast('Public reply posted.', 'success');
+    showToast(language === 'hi' ? 'सार्वजनिक उत्तर पोस्ट हो गया।' : 'Public reply posted.', 'success');
   };
 
   return (
@@ -43,7 +45,9 @@ export function ProReviewsPage() {
             <RatingStars rating={pro?.rating || 0} count={pro?.reviewCount || 0} size="md" showValue={false} />
           </div>
           <p className="text-xs text-[#64748B] mt-1 tabular-nums">
-            Based on {pro?.reviewCount || 0} total client reviews
+            {language === 'hi'
+              ? `कुल ${pro?.reviewCount || 0} ग्राहक समीक्षाओं पर आधारित`
+              : `Based on ${pro?.reviewCount || 0} total client reviews`}
           </p>
         </div>
 
@@ -80,7 +84,9 @@ export function ProReviewsPage() {
 
             {rev.reply ? (
               <div className="p-3 bg-[#F8F9FB] rounded-lg text-xs text-[#334155]">
-                <span className="font-semibold text-[#1A2250]">Your reply: </span>
+                <span className="font-semibold text-[#1A2250]">
+                  {language === 'hi' ? 'आपका उत्तर: ' : 'Your reply: '}
+                </span>
                 {rev.reply}
               </div>
             ) : (
@@ -89,7 +95,11 @@ export function ProReviewsPage() {
                   type="text"
                   value={drafts[rev.id] || ''}
                   onChange={(e) => setDrafts((p) => ({ ...p, [rev.id]: e.target.value }))}
-                  placeholder="Write a public thank-you or response..."
+                  placeholder={
+                    language === 'hi'
+                      ? 'सार्वजनिक धन्यवाद या उत्तर लिखें...'
+                      : 'Write a public thank-you or response...'
+                  }
                   className="flex-1 px-3.5 py-2 text-xs border border-[#D0D5DD] rounded-lg outline-none focus:border-[#1A2250]"
                 />
                 <button
@@ -97,7 +107,7 @@ export function ProReviewsPage() {
                   onClick={() => handleReply(rev.id)}
                   className="px-4 py-2 text-xs font-semibold text-[#1A2250] bg-[#F3F4FA] rounded-lg whitespace-nowrap"
                 >
-                  Reply
+                  {t('common.reply')}
                 </button>
               </div>
             )}
@@ -105,7 +115,9 @@ export function ProReviewsPage() {
         ))}
         {proReviews.length === 0 && (
           <p className="text-sm text-[#64748B] bg-white border border-[#E4E7EC] rounded-2xl p-8 text-center">
-            Client reviews will appear here after completed bookings and projects.
+            {language === 'hi'
+              ? 'पूर्ण बुकिंग और प्रोजेक्ट के बाद ग्राहक समीक्षाएं यहाँ दिखेंगी।'
+              : 'Client reviews will appear here after completed bookings and projects.'}
           </p>
         )}
       </div>

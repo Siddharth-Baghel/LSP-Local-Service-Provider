@@ -6,6 +6,7 @@ import {
   Award,
   Ban,
 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 const STATUS_STYLES = {
   Pending: {
@@ -39,6 +40,7 @@ const STATUS_STYLES = {
 };
 
 export function StatusBadge({ status }) {
+  const { localizeStatus } = useLanguage();
   const config = STATUS_STYLES[status] || STATUS_STYLES.Pending;
   const Icon = config.icon;
   return (
@@ -46,7 +48,7 @@ export function StatusBadge({ status }) {
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${config.classes}`}
     >
       <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-      <span>{status}</span>
+      <span>{localizeStatus(status)}</span>
     </span>
   );
 }

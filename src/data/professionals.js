@@ -9,7 +9,7 @@ const IMG_SKILLED_M = '/src/assets/images/pro_skilled_male_1797773871609.jpg';
 export const SEEDED_PROFESSIONALS = [
   {
     id: 'pro-arjun-mehta',
-    email: 'arjun.mehta@skillora.in',
+    email: 'arjun.mehta@lsp.in',
     name: 'Arjun Mehta',
     title: 'UI/UX & Brand Designer',
     category: 'creative',
@@ -57,7 +57,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-meera-nair',
-    email: 'meera.nair@skillora.in',
+    email: 'meera.nair@lsp.in',
     name: 'Meera Nair',
     title: 'Editorial & Portrait Photographer',
     category: 'creative',
@@ -105,7 +105,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-rohan-verma',
-    email: 'rohan.verma@skillora.in',
+    email: 'rohan.verma@lsp.in',
     name: 'Rohan Verma',
     title: 'Full-Stack Web Developer',
     category: 'technical',
@@ -152,7 +152,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-ananya-sharma',
-    email: 'ananya.sharma@skillora.in',
+    email: 'ananya.sharma@lsp.in',
     name: 'Ananya Sharma',
     title: 'Mathematics & Science Home Tutor',
     category: 'education',
@@ -196,7 +196,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-vikram-singh',
-    email: 'vikram.singh@skillora.in',
+    email: 'vikram.singh@lsp.in',
     name: 'Vikram Singh Thakur',
     title: 'Licensed Master Electrician',
     category: 'skilled',
@@ -240,7 +240,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-kavya-deshmukh',
-    email: 'kavya.deshmukh@skillora.in',
+    email: 'kavya.deshmukh@lsp.in',
     name: 'Kavya Deshmukh',
     title: 'Graphic Designer & Illustrator',
     category: 'creative',
@@ -278,7 +278,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-aditya-joshi',
-    email: 'aditya.joshi@skillora.in',
+    email: 'aditya.joshi@lsp.in',
     name: 'Aditya Joshi',
     title: 'Video Editor & Motion Artist',
     category: 'creative',
@@ -316,7 +316,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-nisha-kulkarni',
-    email: 'nisha.kulkarni@skillora.in',
+    email: 'nisha.kulkarni@lsp.in',
     name: 'Nisha Kulkarni',
     title: 'Content Creator & Brand Strategist',
     category: 'creative',
@@ -353,7 +353,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-siddharth-patel',
-    email: 'siddharth.patel@skillora.in',
+    email: 'siddharth.patel@lsp.in',
     name: 'Siddharth Patel',
     title: 'Mobile App Developer (Flutter)',
     category: 'technical',
@@ -391,7 +391,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-harish-tiwari',
-    email: 'harish.tiwari@skillora.in',
+    email: 'harish.tiwari@lsp.in',
     name: 'Harish Tiwari',
     title: 'Computer & Laptop Technician',
     category: 'technical',
@@ -429,7 +429,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-farhan-ali',
-    email: 'farhan.ali@skillora.in',
+    email: 'farhan.ali@lsp.in',
     name: 'Farhan Ali',
     title: 'IT Support & Network Consultant',
     category: 'technical',
@@ -466,7 +466,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-devansh-dubey',
-    email: 'devansh.dubey@skillora.in',
+    email: 'devansh.dubey@lsp.in',
     name: 'Devansh Dubey',
     title: 'Guitar & Classical Music Teacher',
     category: 'education',
@@ -504,7 +504,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-ritu-saxena',
-    email: 'ritu.saxena@skillora.in',
+    email: 'ritu.saxena@lsp.in',
     name: 'Ritu Saxena',
     title: 'Spoken English & IELTS Trainer',
     category: 'education',
@@ -541,7 +541,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-prateek-mishra',
-    email: 'prateek.mishra@skillora.in',
+    email: 'prateek.mishra@lsp.in',
     name: 'Prateek Mishra',
     title: 'Python & DSA Coding Instructor',
     category: 'education',
@@ -578,7 +578,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-pooja-malhotra',
-    email: 'pooja.malhotra@skillora.in',
+    email: 'pooja.malhotra@lsp.in',
     name: 'Pooja Malhotra',
     title: 'Bridal & Editorial Makeup Artist',
     category: 'personal',
@@ -616,7 +616,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-sneha-gupta',
-    email: 'sneha.gupta@skillora.in',
+    email: 'sneha.gupta@lsp.in',
     name: 'Sneha Gupta',
     title: 'Certified Yoga & Breathwork Instructor',
     category: 'personal',
@@ -654,7 +654,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-nikhil-chouhan',
-    email: 'nikhil.chouhan@skillora.in',
+    email: 'nikhil.chouhan@lsp.in',
     name: 'Nikhil Chouhan',
     title: 'Personal Fitness & Strength Coach',
     category: 'personal',
@@ -691,7 +691,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-rajesh-yadav',
-    email: 'rajesh.yadav@skillora.in',
+    email: 'rajesh.yadav@lsp.in',
     name: 'Rajesh Yadav',
     title: 'Plumbing & Sanitary Specialist',
     category: 'skilled',
@@ -729,7 +729,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-mahesh-vishwakarma',
-    email: 'mahesh.v@skillora.in',
+    email: 'mahesh.v@lsp.in',
     name: 'Mahesh Vishwakarma',
     title: 'Custom Carpenter & Woodworker',
     category: 'skilled',
@@ -767,7 +767,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-imran-khan',
-    email: 'imran.khan@skillora.in',
+    email: 'imran.khan@lsp.in',
     name: 'Imran Khan',
     title: 'AC & Appliance Technician',
     category: 'skilled',
@@ -805,7 +805,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-tanya-bhatia',
-    email: 'tanya.bhatia@skillora.in',
+    email: 'tanya.bhatia@lsp.in',
     name: 'Tanya Bhatia',
     title: 'Event Planner & Wedding Coordinator',
     category: 'events',
@@ -843,7 +843,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-varun-kapoor',
-    email: 'varun.kapoor@skillora.in',
+    email: 'varun.kapoor@lsp.in',
     name: 'Varun Kapoor',
     title: 'Wedding & Documentary Photographer',
     category: 'events',
@@ -880,7 +880,7 @@ export const SEEDED_PROFESSIONALS = [
   },
   {
     id: 'pro-sharma-caterers',
-    email: 'sharma.hospitality@skillora.in',
+    email: 'sharma.hospitality@lsp.in',
     name: 'Suresh Sharma Catering',
     title: 'Artisanal Event Caterer',
     category: 'events',

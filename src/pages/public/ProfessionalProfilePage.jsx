@@ -14,8 +14,9 @@ import {
 } from 'lucide-react';
 import { useMarketplace } from '../../context/MarketplaceContext';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
-import { getCategoryName } from '../../data/categories';
+import { getCategoryById } from '../../data/categories';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import { ProAvatar } from '../../components/common/ProAvatar';
 import { RatingStars } from '../../components/common/RatingStars';
@@ -38,6 +39,7 @@ export function ProfessionalProfilePage() {
     addReview,
   } = useMarketplace();
   const { currentUser } = useAuth();
+  const { t, localizeCategory, language } = useLanguage();
   const { showToast } = useToast();
 
   const professional = getProfessionalById(id);
@@ -63,20 +65,20 @@ export function ProfessionalProfilePage() {
   if (!professional) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-[#0F172A]">Professional not found</h1>
-        <p className="text-sm text-[#64748B]">
-          This profile may have been removed or the link may be incorrect.
-        </p>
+        <h1 className="text-2xl font-bold text-[#0F172A]">{t('profile.notFound')}</h1>
+        <p className="text-sm text-[#64748B]">{t('profile.notFoundDesc')}</p>
         <Link
           to="/explore"
           className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1A2250] rounded-lg"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Explore
+          {t('profile.backExploreBtn')}
         </Link>
       </div>
     );
   }
+
+  const localizedCatName = localizeCategory(getCategoryById(professional.category))?.name || professional.category;
 
   const similarPros = professionals
     .filter((p) => p.category === professional.category && p.id !== professional.id)
@@ -84,7 +86,12 @@ export function ProfessionalProfilePage() {
 
   const handleToggleSave = () => {
     const added = toggleSaveProfessional(professional.id);
-    showToast(added ? 'Saved to your professionals.' : 'Removed from saved.', added ? 'success' : 'info');
+    showToast(
+      added
+        ? t('toasts.savedAdded', { name: professional.name })
+        : t('toasts.savedRemoved', { name: professional.name }),
+      added ? 'success' : 'info'
+    );
   };
 
   const handleBookService = (service) => {
@@ -111,7 +118,7 @@ export function ProfessionalProfilePage() {
     });
     setReviewForm({ rating: 5, comment: '' });
     setShowReviewForm(false);
-    showToast('Thank you! Your review has been published.', 'success');
+    showToast(t('toasts.reviewPosted'), 'success');
   };
 
   return (
@@ -123,7 +130,7 @@ export function ProfessionalProfilePage() {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0F172A] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Back to Explore Professionals
+          {t('profile.backToExplore')}
         </Link>
       </div>
 
@@ -160,12 +167,12 @@ export function ProfessionalProfilePage() {
                     {professional.verified && (
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] bg-[#F0FDFA] px-2.5 py-0.5 rounded-md border border-[#99F6E4]">
                         <BadgeCheck className="w-3.5 h-3.5" />
-                        Verified
+                        {t('common.verified')}
                       </span>
                     )}
                   </div>
                   <p className="text-sm sm:text-base font-medium text-[#475569] mt-0.5">
-                    {professional.title} · {getCategoryName(professional.category)}
+                    {professional.title} · {localizedCatName}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2 text-xs text-[#64748B] tabular-nums">
                     <RatingStars rating={professional.rating} count={professional.reviewCount} size="md" />
@@ -175,7 +182,9 @@ export function ProfessionalProfilePage() {
                       {professional.area}, {professional.city} ({professional.distanceKm.toFixed(1)} km)
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>{professional.experience} years experience</span>
+                    <span>
+                      {professional.experience} {t('common.yrsExp')}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -191,7 +200,7 @@ export function ProfessionalProfilePage() {
                 }`}
               >
                 <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-[#1A2250]' : ''}`} />
-                {isSaved ? 'Saved' : 'Save Professional'}
+                {isSaved ? t('common.saved') : t('common.saveProfessional')}
               </button>
             </div>
           </div>
@@ -204,14 +213,14 @@ export function ProfessionalProfilePage() {
         <div className="lg:col-span-8 space-y-6">
           {/* About */}
           <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
-            <h2 className="text-lg font-semibold text-[#0F172A]">About</h2>
+            <h2 className="text-lg font-semibold text-[#0F172A]">{t('profile.about')}</h2>
             <p className="text-sm text-[#475569] leading-relaxed">{professional.bio}</p>
 
             {/* Skills */}
             {professional.skills?.length > 0 && (
               <div className="pt-3 border-t border-[#F1F5F9]">
                 <h3 className="text-xs font-semibold text-[#475569] mb-2.5">
-                  Skills & Expertise
+                  {t('profile.skills')}
                 </h3>
                 <p className="text-sm text-[#334155] leading-relaxed">
                   {professional.skills.join('  ·  ')}
@@ -223,7 +232,7 @@ export function ProfessionalProfilePage() {
             {professional.certifications?.length > 0 && (
               <div className="pt-3 border-t border-[#F1F5F9]">
                 <h3 className="text-xs font-semibold text-[#475569] mb-2">
-                  Credentials & Certifications
+                  {t('profile.certs')}
                 </h3>
                 <ul className="space-y-1.5">
                   {professional.certifications.map((cert) => (
@@ -240,8 +249,8 @@ export function ProfessionalProfilePage() {
           {/* Services Offered */}
           <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-[#0F172A]">Services & Pricing</h2>
-              <span className="text-xs text-[#64748B]">All prices in INR (₹)</span>
+              <h2 className="text-lg font-semibold text-[#0F172A]">{t('profile.servicesTitle')}</h2>
+              <span className="text-xs text-[#64748B]">{t('common.allPricesInr')}</span>
             </div>
 
             <div className="divide-y divide-[#F1F5F9]">
@@ -257,7 +266,7 @@ export function ProfessionalProfilePage() {
                     </p>
                     {srv.duration && (
                       <p className="text-xs text-[#475569] mt-1.5">
-                        Typical timeline: {srv.duration}
+                        {t('common.typicalTimeline')}: {srv.duration}
                       </p>
                     )}
                   </div>
@@ -275,7 +284,9 @@ export function ProfessionalProfilePage() {
                       }
                       className="px-3.5 py-1.5 text-xs font-semibold text-[#1A2250] bg-[#F3F4FA] hover:bg-[#E8EAF6] rounded-lg transition-colors whitespace-nowrap"
                     >
-                      {professional.engagementType === 'booking' ? 'Book Service' : 'Enquire'}
+                      {professional.engagementType === 'booking'
+                        ? t('common.bookService')
+                        : t('common.enquire')}
                     </button>
                   </div>
                 </div>
@@ -286,7 +297,7 @@ export function ProfessionalProfilePage() {
           {/* Portfolio Gallery */}
           {professional.portfolio?.length > 0 && (
             <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
-              <h2 className="text-lg font-semibold text-[#0F172A]">Portfolio & Work Samples</h2>
+              <h2 className="text-lg font-semibold text-[#0F172A]">{t('profile.portfolioTitle')}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {professional.portfolio.map((item) => (
                   <button
@@ -326,9 +337,9 @@ export function ProfessionalProfilePage() {
           <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold text-[#0F172A]">Customer Reviews</h2>
+                <h2 className="text-lg font-semibold text-[#0F172A]">{t('profile.reviewsTitle')}</h2>
                 <p className="text-xs text-[#64748B] mt-0.5 tabular-nums">
-                  {professional.rating > 0 ? professional.rating.toFixed(1) : 'New'} average across {professional.reviewCount} reviews
+                  {professional.rating > 0 ? professional.rating.toFixed(1) : 'New'} · {professional.reviewCount} {language === 'hi' ? 'समीक्षाएं' : 'reviews'}
                 </p>
               </div>
               <button
@@ -336,7 +347,7 @@ export function ProfessionalProfilePage() {
                 onClick={() => setShowReviewForm((prev) => !prev)}
                 className="px-3.5 py-2 text-xs font-semibold text-[#1A2250] bg-[#F3F4FA] hover:bg-[#E8EAF6] rounded-lg transition-colors"
               >
-                {showReviewForm ? 'Cancel Review' : 'Write a Review'}
+                {showReviewForm ? t('profile.cancelReview') : t('profile.writeReview')}
               </button>
             </div>
 
@@ -346,7 +357,7 @@ export function ProfessionalProfilePage() {
                 className="p-4 bg-[#F8F9FB] border border-[#E4E7EC] rounded-xl space-y-3"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-[#334155]">Your Rating:</span>
+                  <span className="text-xs font-semibold text-[#334155]">{t('profile.yourRating')}</span>
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
@@ -364,13 +375,17 @@ export function ProfessionalProfilePage() {
                     </button>
                   ))}
                 </div>
-                <FormField label="Feedback" required htmlFor="rev-comment">
+                <FormField label={t('profile.feedback')} required htmlFor="rev-comment">
                   <textarea
                     id="rev-comment"
                     rows={3}
                     value={reviewForm.comment}
                     onChange={(e) => setReviewForm((p) => ({ ...p, comment: e.target.value }))}
-                    placeholder="Share how your experience went..."
+                    placeholder={
+                      language === 'hi'
+                        ? 'अपना अनुभव साझा करें...'
+                        : 'Share how your experience went...'
+                    }
                     className={inputClassName(false)}
                   />
                 </FormField>
@@ -379,7 +394,7 @@ export function ProfessionalProfilePage() {
                     type="submit"
                     className="px-4 py-2 text-xs font-semibold text-white bg-[#1A2250] rounded-lg"
                   >
-                    Post Review
+                    {t('profile.postReview')}
                   </button>
                 </div>
               </form>
@@ -400,16 +415,16 @@ export function ProfessionalProfilePage() {
                   <p className="text-sm text-[#475569] leading-relaxed">{rev.comment}</p>
                   {rev.reply && (
                     <div className="mt-2 p-3 bg-[#F8F9FB] rounded-lg text-xs text-[#334155]">
-                      <span className="font-semibold text-[#1A2250]">Reply from {professional.name.split(' ')[0]}: </span>
+                      <span className="font-semibold text-[#1A2250]">
+                        {t('profile.replyFrom')} {professional.name.split(' ')[0]}:{' '}
+                      </span>
                       {rev.reply}
                     </div>
                   )}
                 </div>
               ))}
               {proReviews.length === 0 && (
-                <p className="text-sm text-[#64748B] py-4">
-                  No written reviews yet. Be the first to share feedback after working together.
-                </p>
+                <p className="text-sm text-[#64748B] py-4">{t('profile.noReviews')}</p>
               )}
             </div>
           </section>
@@ -419,7 +434,7 @@ export function ProfessionalProfilePage() {
         <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
           <div className="p-6 bg-white border border-[#E4E7EC] rounded-2xl shadow-card space-y-5">
             <div>
-              <p className="text-xs text-[#64748B]">Starting from</p>
+              <p className="text-xs text-[#64748B]">{t('common.startingFrom')}</p>
               <p className="text-3xl font-bold text-[#0F172A] tabular-nums mt-0.5">
                 {formatCurrency(professional.startingPrice)}
                 <span className="text-sm font-normal text-[#64748B]">/{professional.priceUnit}</span>
@@ -440,7 +455,7 @@ export function ProfessionalProfilePage() {
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-xl transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                Send Enquiry
+                {t('common.sendEnquiry')}
               </button>
               <button
                 type="button"
@@ -452,23 +467,23 @@ export function ProfessionalProfilePage() {
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#1A2250] bg-[#F3F4FA] hover:bg-[#E8EAF6] rounded-xl transition-colors"
               >
                 <Calendar className="w-4 h-4" />
-                Book Appointment
+                {t('common.bookAppointment')}
               </button>
             </div>
 
             <div className="pt-4 border-t border-[#F1F5F9] space-y-3 text-xs text-[#475569]">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[#64748B]">
-                  <Clock className="w-3.5 h-3.5" /> Typical response
+                  <Clock className="w-3.5 h-3.5" /> {t('common.typicalResponse')}
                 </span>
                 <span className="font-medium text-[#0F172A]">{professional.responseTime}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[#64748B]">
-                  <Briefcase className="w-3.5 h-3.5" /> Completed work
+                  <Briefcase className="w-3.5 h-3.5" /> {t('common.completedWork')}
                 </span>
                 <span className="font-medium text-[#0F172A] tabular-nums">
-                  {professional.completedJobs} jobs
+                  {professional.completedJobs} {t('common.jobs')}
                 </span>
               </div>
             </div>
@@ -477,7 +492,7 @@ export function ProfessionalProfilePage() {
           {/* Working Hours & Service Areas */}
           <div className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-5 text-xs">
             <div>
-              <h3 className="font-semibold text-[#0F172A] mb-2">Working Hours</h3>
+              <h3 className="font-semibold text-[#0F172A] mb-2">{t('profile.workingHours')}</h3>
               <p className="text-[#475569]">
                 {professional.workingHours?.days?.join(', ') || 'Mon – Sat'}
               </p>
@@ -487,7 +502,7 @@ export function ProfessionalProfilePage() {
             </div>
 
             <div className="pt-4 border-t border-[#F1F5F9]">
-              <h3 className="font-semibold text-[#0F172A] mb-2">Service Areas</h3>
+              <h3 className="font-semibold text-[#0F172A] mb-2">{t('profile.serviceAreas')}</h3>
               <p className="text-[#475569] leading-relaxed">
                 {(professional.serviceAreas || [professional.area]).join(' · ')}
               </p>
@@ -500,7 +515,7 @@ export function ProfessionalProfilePage() {
       {similarPros.length > 0 && (
         <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mt-14">
           <h2 className="text-xl font-bold text-[#0F172A] mb-5">
-            Similar {getCategoryName(professional.category)} Professionals
+            {t('profile.similarPros', { cat: localizedCatName })}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {similarPros.map((pro) => (

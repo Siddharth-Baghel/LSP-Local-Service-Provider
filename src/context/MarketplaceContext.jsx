@@ -308,7 +308,7 @@ export function MarketplaceProvider({ children }) {
         id: generateId('rev'),
         professionalId,
         authorName,
-        authorRole: authorRole || 'Skillora Customer',
+        authorRole: authorRole || 'LSP Customer',
         rating: Number(rating),
         date: new Date().toISOString().slice(0, 10),
         comment,

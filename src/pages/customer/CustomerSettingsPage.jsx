@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { AREA_NAMES } from '../../data/locations';
 import { FormField, inputClassName } from '../../components/common/FormField';
+import { LanguageSwitcher } from '../../components/common/LanguageSwitcher';
 
 export function CustomerSettingsPage() {
   const { currentUser, updateCurrentUser } = useAuth();
   const { setSelectedLocation } = useMarketplace();
+  const { t } = useLanguage();
   const { showToast } = useToast();
 
   const [form, setForm] = useState({
@@ -22,19 +25,23 @@ export function CustomerSettingsPage() {
     e.preventDefault();
     updateCurrentUser({ name: form.name.trim(), phone: form.phone.trim(), area: form.area });
     setSelectedLocation({ city: 'Bhopal', area: form.area });
-    showToast('Account settings saved.', 'success');
+    showToast(t('toasts.settingsSaved'), 'success');
   };
 
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Account Settings</h1>
-        <p className="text-sm text-[#64748B] mt-1">Manage your personal details and default Bhopal locality.</p>
+        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">{t('customer.settingsTitle')}</h1>
+        <p className="text-sm text-[#64748B] mt-1">{t('customer.settingsSub')}</p>
+      </div>
+
+      <div className="p-6 bg-white border border-[#E4E7EC] rounded-2xl">
+        <LanguageSwitcher variant="settings" />
       </div>
 
       <form onSubmit={handleSubmit} className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField label="Full Name" required htmlFor="cust-name">
+          <FormField label={t('auth.fullName')} required htmlFor="cust-name">
             <input
               id="cust-name"
               type="text"
@@ -44,7 +51,7 @@ export function CustomerSettingsPage() {
             />
           </FormField>
 
-          <FormField label="Phone Number" htmlFor="cust-phone">
+          <FormField label={t('auth.phone')} htmlFor="cust-phone">
             <input
               id="cust-phone"
               type="tel"
@@ -56,7 +63,7 @@ export function CustomerSettingsPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField label="Email Address" htmlFor="cust-email">
+          <FormField label={t('auth.emailLabel')} htmlFor="cust-email">
             <input
               id="cust-email"
               type="email"
@@ -66,7 +73,7 @@ export function CustomerSettingsPage() {
             />
           </FormField>
 
-          <FormField label="Default Locality (Bhopal)" htmlFor="cust-area">
+          <FormField label={t('customer.defaultLocality')} htmlFor="cust-area">
             <select
               id="cust-area"
               value={form.area}
@@ -81,7 +88,7 @@ export function CustomerSettingsPage() {
         </div>
 
         <div className="pt-4 border-t border-[#F1F5F9] space-y-3">
-          <h2 className="text-sm font-semibold text-[#0F172A]">Notifications</h2>
+          <h2 className="text-sm font-semibold text-[#0F172A]">{t('customer.notifications')}</h2>
           <label className="flex items-center gap-2.5 text-sm text-[#334155] cursor-pointer">
             <input
               type="checkbox"
@@ -89,7 +96,7 @@ export function CustomerSettingsPage() {
               onChange={(e) => setForm((p) => ({ ...p, emailAlerts: e.target.checked }))}
               className="w-4 h-4 accent-[#1A2250]"
             />
-            <span>Email updates when a professional responds to enquiries</span>
+            <span>{t('customer.emailAlerts')}</span>
           </label>
           <label className="flex items-center gap-2.5 text-sm text-[#334155] cursor-pointer">
             <input
@@ -98,7 +105,7 @@ export function CustomerSettingsPage() {
               onChange={(e) => setForm((p) => ({ ...p, smsReminders: e.target.checked }))}
               className="w-4 h-4 accent-[#1A2250]"
             />
-            <span>Appointment reminders 2 hours before scheduled visits</span>
+            <span>{t('customer.smsReminders')}</span>
           </label>
         </div>
 
@@ -107,7 +114,7 @@ export function CustomerSettingsPage() {
             type="submit"
             className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-xl transition-colors"
           >
-            Save Changes
+            {t('common.saveChanges')}
           </button>
         </div>
       </form>

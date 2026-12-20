@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, MapPin, ArrowRight, Bookmark, Inbox, CalendarCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { CATEGORIES } from '../../data/categories';
 import { AREA_NAMES } from '../../data/locations';
 import { formatDate, formatRelativeTime } from '../../utils/formatters';
@@ -25,6 +26,7 @@ export function CustomerDashboard() {
     setSelectedLocation,
     getProfessionalById,
   } = useMarketplace();
+  const { t, localizeCategory, language } = useLanguage();
   const navigate = useNavigate();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -64,10 +66,12 @@ export function CustomerDashboard() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-              Welcome back, {currentUser?.name?.split(' ')[0] || 'there'}
+              {t('customer.welcome', { name: currentUser?.name?.split(' ')[0] || 'there' })}
             </h1>
             <p className="text-sm text-[#64748B] mt-1">
-              Discover trusted local professionals around {selectedLocation.area === 'All Bhopal' ? 'Bhopal' : selectedLocation.area}, Madhya Pradesh.
+              {t('customer.welcomeSub', {
+                area: selectedLocation.area === 'All Bhopal' ? 'Bhopal' : selectedLocation.area,
+              })}
             </p>
           </div>
           <div className="flex items-center gap-2 bg-[#F8F9FB] border border-[#E4E7EC] px-3 py-2 rounded-xl self-start">
@@ -78,7 +82,7 @@ export function CustomerDashboard() {
               aria-label="Change Bhopal locality"
               className="text-xs font-semibold text-[#0F172A] bg-transparent outline-none"
             >
-              <option value="All Bhopal">All Bhopal</option>
+              <option value="All Bhopal">{t('common.allBhopal')}</option>
               {AREA_NAMES.map((name) => (
                 <option key={name} value={name}>{name}</option>
               ))}
@@ -93,7 +97,7 @@ export function CustomerDashboard() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Find a designer, plumber, tutor, photographer..."
+              placeholder={t('customer.searchPlaceholder')}
               className="w-full text-sm bg-transparent text-[#0F172A] outline-none placeholder:text-[#94A3B8]"
             />
           </div>
@@ -101,7 +105,7 @@ export function CustomerDashboard() {
             type="submit"
             className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1A2250] hover:bg-[#252E68] rounded-xl transition-colors whitespace-nowrap"
           >
-            Search Pros
+            {t('customer.searchBtn')}
           </button>
         </form>
 
@@ -114,7 +118,7 @@ export function CustomerDashboard() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#334155] bg-[#F8F9FB] hover:bg-[#F1F3FA] hover:text-[#1A2250] border border-[#E4E7EC] rounded-lg transition-colors whitespace-nowrap"
             >
               <CategoryIcon name={cat.icon} className="w-3.5 h-3.5" style={{ color: cat.accent }} />
-              <span>{cat.shortName}</span>
+              <span>{localizeCategory(cat).shortName}</span>
             </Link>
           ))}
         </div>
@@ -122,18 +126,18 @@ export function CustomerDashboard() {
 
       {/* Summary metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Upcoming Appointments" value={upcomingBookings.length} icon={CalendarCheck} helper="Active scheduled visits" />
-        <StatCard label="Project Enquiries" value={myEnquiries.length} icon={Inbox} helper="Submitted project briefs" />
-        <StatCard label="Saved Professionals" value={savedIds.length} icon={Bookmark} helper="Bookmarked for later" />
+        <StatCard label={t('customer.upcomingCount')} value={upcomingBookings.length} icon={CalendarCheck} helper={t('customer.upcomingHelper')} />
+        <StatCard label={t('customer.enquiriesCount')} value={myEnquiries.length} icon={Inbox} helper={t('customer.enquiriesHelper')} />
+        <StatCard label={t('customer.savedCount')} value={savedIds.length} icon={Bookmark} helper={t('customer.savedHelper')} />
       </div>
 
       {/* Upcoming Appointments & Recent Enquiries */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#0F172A]">Upcoming Appointments</h2>
+            <h2 className="text-base font-semibold text-[#0F172A]">{t('customer.upcomingTitle')}</h2>
             <Link to="/customer/bookings" className="text-xs font-semibold text-[#1A2250] hover:underline">
-              View all →
+              {t('common.viewAll')} →
             </Link>
           </div>
           {upcomingBookings.length > 0 ? (
@@ -154,15 +158,15 @@ export function CustomerDashboard() {
               })}
             </div>
           ) : (
-            <p className="text-sm text-[#64748B] py-4">No upcoming appointments yet. Book a local service anytime.</p>
+            <p className="text-sm text-[#64748B] py-4">{t('customer.noUpcoming')}</p>
           )}
         </section>
 
         <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#0F172A]">Recent Enquiries</h2>
+            <h2 className="text-base font-semibold text-[#0F172A]">{t('customer.recentEnqTitle')}</h2>
             <Link to="/customer/enquiries" className="text-xs font-semibold text-[#1A2250] hover:underline">
-              View all →
+              {t('common.viewAll')} →
             </Link>
           </div>
           {myEnquiries.length > 0 ? (
@@ -174,7 +178,7 @@ export function CustomerDashboard() {
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#0F172A] truncate">{enq.projectTitle}</p>
                       <p className="text-xs text-[#64748B] truncate mt-0.5">
-                        To {pro?.name || 'Professional'} · {formatRelativeTime(enq.createdAt)}
+                        {pro?.name || 'Professional'} · {formatRelativeTime(enq.createdAt)}
                       </p>
                     </div>
                     <StatusBadge status={enq.status} />
@@ -183,7 +187,7 @@ export function CustomerDashboard() {
               })}
             </div>
           ) : (
-            <p className="text-sm text-[#64748B] py-4">You have not sent any project enquiries yet.</p>
+            <p className="text-sm text-[#64748B] py-4">{t('customer.noEnquiries')}</p>
           )}
         </section>
       </div>
@@ -191,9 +195,9 @@ export function CustomerDashboard() {
       {/* Recommended */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#0F172A]">Recommended for You</h2>
+          <h2 className="text-lg font-semibold text-[#0F172A]">{t('customer.recommended')}</h2>
           <Link to="/explore" className="inline-flex items-center gap-1 text-xs font-semibold text-[#1A2250] hover:underline">
-            Explore all <ArrowRight className="w-3.5 h-3.5" />
+            {t('common.viewAll')} <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -206,7 +210,7 @@ export function CustomerDashboard() {
       {/* Recently Viewed & Saved */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
-          <h2 className="text-base font-semibold text-[#0F172A]">Recently Viewed</h2>
+          <h2 className="text-base font-semibold text-[#0F172A]">{t('customer.recentlyViewed')}</h2>
           <div className="divide-y divide-[#F1F5F9]">
             {recentlyViewed.map((pro) => (
               <Link
@@ -226,9 +230,9 @@ export function CustomerDashboard() {
 
         <section className="p-6 bg-white border border-[#E4E7EC] rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#0F172A]">Saved Professionals</h2>
+            <h2 className="text-base font-semibold text-[#0F172A]">{t('customer.savedTitle')}</h2>
             <Link to="/customer/saved" className="text-xs font-semibold text-[#1A2250] hover:underline">
-              Manage →
+              {t('customer.manage')}
             </Link>
           </div>
           {savedPros.length > 0 ? (
@@ -248,7 +252,11 @@ export function CustomerDashboard() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-[#64748B] py-4">Bookmark professionals while exploring to compare them here.</p>
+            <p className="text-sm text-[#64748B] py-4">
+              {language === 'hi'
+                ? 'यहाँ तुलना करने के लिए विशेषज्ञों को बुकमार्क करें।'
+                : 'Bookmark professionals while exploring to compare them here.'}
+            </p>
           )}
         </section>
       </div>

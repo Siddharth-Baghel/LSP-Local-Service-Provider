@@ -1,4 +1,4 @@
-const STORAGE_PREFIX = 'skillora_v1_';
+const STORAGE_PREFIX = 'lsp_v1_';
 
 export function readStorage(key, fallback = null) {
   try {

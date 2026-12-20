@@ -3,7 +3,7 @@ export const DEMO_USERS = [
     id: 'usr-customer-1',
     role: 'customer',
     name: 'Aarav Kulkarni',
-    email: 'aarav@skillora.in',
+    email: 'aarav@lsp.in',
     password: 'password123',
     phone: '+91 98260 44120',
     city: 'Bhopal',
@@ -15,7 +15,7 @@ export const DEMO_USERS = [
     role: 'professional',
     professionalId: 'pro-arjun-mehta',
     name: 'Arjun Mehta',
-    email: 'arjun.mehta@skillora.in',
+    email: 'arjun.mehta@lsp.in',
     password: 'password123',
     phone: '+91 94250 88109',
     city: 'Bhopal',
@@ -33,7 +33,7 @@ export const SEEDED_ENQUIRIES = [
     professionalId: 'pro-arjun-mehta',
     customerId: 'usr-customer-1',
     customerName: 'Aarav Kulkarni',
-    customerEmail: 'aarav@skillora.in',
+    customerEmail: 'aarav@lsp.in',
     customerPhone: '+91 98260 44120',
     serviceName: 'Brand Identity Package',
     projectTitle: 'Rebrand for Boutique Bookstore in Shahpura',
@@ -50,7 +50,7 @@ export const SEEDED_ENQUIRIES = [
     professionalId: 'pro-rohan-verma',
     customerId: 'usr-customer-1',
     customerName: 'Aarav Kulkarni',
-    customerEmail: 'aarav@skillora.in',
+    customerEmail: 'aarav@lsp.in',
     customerPhone: '+91 98260 44120',
     serviceName: 'Business Website Build',
     projectTitle: 'Event Catalog Website for Studio',
@@ -104,7 +104,7 @@ export const SEEDED_BOOKINGS = [
     professionalId: 'pro-vikram-singh',
     customerId: 'usr-customer-1',
     customerName: 'Aarav Kulkarni',
-    customerEmail: 'aarav@skillora.in',
+    customerEmail: 'aarav@lsp.in',
     customerPhone: '+91 98260 44120',
     serviceName: 'Inspection & Fault Diagnosis',
     servicePrice: 350,
@@ -120,7 +120,7 @@ export const SEEDED_BOOKINGS = [
     professionalId: 'pro-ananya-sharma',
     customerId: 'usr-customer-1',
     customerName: 'Aarav Kulkarni',
-    customerEmail: 'aarav@skillora.in',
+    customerEmail: 'aarav@lsp.in',
     customerPhone: '+91 98260 44120',
     serviceName: '1-on-1 Maths Tutoring',
     servicePrice: 600,
@@ -185,7 +185,7 @@ export const EARNINGS_LEDGER = [
 export const TESTIMONIALS = [
   {
     id: 't-1',
-    quote: 'We hired our brand designer, interior photographer, and electrician for our Shahpura cafe all through Skillora. Clear pricing and real local accountability.',
+    quote: 'We hired our brand designer, interior photographer, and electrician for our Shahpura cafe all through LSP. Clear pricing and real local accountability.',
     author: 'Raghavendra Rao',
     role: 'Founder, Narmada Roasters · Shahpura',
   },
@@ -205,15 +205,15 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
-    q: 'How does Skillora differ from regular service directories?',
-    a: 'Skillora brings independent creatives, technical specialists, educators, personal wellness coaches, skilled technicians, and event teams into one curated local marketplace—with transparent profiles, pricing, and engagement flows tailored to each kind of work.',
+    q: 'How does LSP differ from regular service directories?',
+    a: 'LSP (Local Service Provider) brings independent creatives, technical specialists, educators, personal wellness coaches, skilled technicians, and event teams into one curated local marketplace—with transparent profiles, pricing, and engagement flows tailored to each kind of work.',
   },
   {
     q: 'Should I send a Project Enquiry or Book an Appointment?',
     a: 'Use Project Enquiry for custom-scoped engagements like branding, web development, photography, or event planning where budget and timeline matter. Use Service Booking for fixed-slot appointments like electricians, tutors, AC servicing, or yoga sessions.',
   },
   {
-    q: 'Which areas does Skillora currently cover?',
+    q: 'Which areas does LSP currently cover?',
     a: 'This launch centers on Bhopal, Madhya Pradesh—covering MP Nagar, Arera Colony, Shahpura, Kolar Road, Hoshangabad Road, BHEL, and New Market—with architecture built to expand across additional cities.',
   },
   {

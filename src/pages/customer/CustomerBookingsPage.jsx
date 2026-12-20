@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { CalendarCheck, MapPin, Clock, Calendar } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useMarketplace } from '../../context/MarketplaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../hooks/useToast';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { EmptyState } from '../../components/common/EmptyState';
@@ -11,6 +12,7 @@ import { formatCurrency, formatDate } from '../../utils/formatters';
 export function CustomerBookingsPage() {
   const { currentUser } = useAuth();
   const { bookings, getProfessionalById, updateBookingStatus } = useMarketplace();
+  const { t, localizeStatus, language } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [filter, setFilter] = useState('All');
@@ -20,15 +22,18 @@ export function CustomerBookingsPage() {
 
   const handleCancel = (id) => {
     updateBookingStatus(id, 'Cancelled');
-    showToast(`Booking ${id} cancelled.`, 'info');
+    showToast(
+      language === 'hi' ? `बुकिंग ${id} रद्द कर दी गई।` : `Booking ${id} cancelled.`,
+      'info'
+    );
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">My Service Bookings</h1>
-          <p className="text-sm text-[#64748B] mt-1">Manage scheduled visits and track completion status.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">{t('customer.bookingsPageTitle')}</h1>
+          <p className="text-sm text-[#64748B] mt-1">{t('customer.bookingsPageSub')}</p>
         </div>
 
         <div className="inline-flex flex-wrap gap-1 p-1 bg-[#F2F4F7] rounded-lg self-start">
@@ -41,7 +46,7 @@ export function CustomerBookingsPage() {
                 filter === tab ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
             >
-              {tab}
+              {tab === 'All' ? t('common.all') : localizeStatus(tab)}
             </button>
           ))}
         </div>
@@ -62,7 +67,6 @@ export function CustomerBookingsPage() {
                     </div>
                     <h2 className="text-base font-semibold text-[#0F172A]">{b.serviceName}</h2>
                     <p className="text-xs text-[#475569] mt-0.5">
-                      With{' '}
                       <Link to={`/professionals/${b.professionalId}`} className="font-semibold text-[#1A2250] hover:underline">
                         {pro?.name || 'Professional'}
                       </Link>
@@ -88,7 +92,7 @@ export function CustomerBookingsPage() {
                       onClick={() => handleCancel(b.id)}
                       className="px-3.5 py-1.5 text-xs font-medium text-[#991B1B] hover:bg-[#FEF2F2] rounded-lg transition-colors"
                     >
-                      Cancel Booking
+                      {t('customer.cancelBooking')}
                     </button>
                   </div>
                 )}
@@ -99,9 +103,9 @@ export function CustomerBookingsPage() {
       ) : (
         <EmptyState
           icon={CalendarCheck}
-          title="No bookings in this view"
-          description="Book an electrician, tutor, AC technician, or wellness instructor anytime."
-          actionLabel="Browse Services"
+          title={t('customer.bkgEmptyTitle')}
+          description={t('customer.bkgEmptyDesc')}
+          actionLabel={t('customer.browseServices')}
           onAction={() => navigate('/explore')}
         />
       )}
