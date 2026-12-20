@@ -1,0 +1,6 @@
+{
+  "name": "Skillora",
+  "description": "Local Talent. Real Connections. A two-sided local professional marketplace connecting customers with skilled independent professionals and service providers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
